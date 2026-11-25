@@ -36,6 +36,7 @@ export default [
       'src/components/data-table/**/*',
       'src/components/docyrus/**/*',
       'src/components/animate-ui/**/*',
+      'src/components/reui/**/*',
       'src/components/editor/**/*',
       'src/components/mode-toggle.tsx',
       'src/components/providers/**/*',
