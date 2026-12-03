@@ -47,8 +47,8 @@ export type LeadConvertMissingField = {
   label: string;
 }
 
-type DocyrusClient = any
-type DocyrusDataSourceClient = {
+type KivaClient = any
+type KivaDataSourceClient = {
   getBySlug: (
     app: string,
     slug: string,
@@ -94,7 +94,7 @@ function getMultiRelationIds(value: unknown): Array<string> | undefined {
 }
 
 export interface UseLeadConvertConversionOptions {
-  client: DocyrusClient | null;
+  client: KivaClient | null;
   lead: any;
   t: (key: string, params?: Record<string, unknown>) => string;
   navigate: NavigateFn;
@@ -133,7 +133,7 @@ export interface UseLeadConvertConversionOptions {
   findChangedFromLead: () => Array<LeadConvertPendingChange>;
   scrollProgressIntoView: () => void;
 
-  createDataSourceClient: (client: DocyrusClient) => DocyrusDataSourceClient;
+  createDataSourceClient: (client: KivaClient) => KivaDataSourceClient;
 }
 
 export interface UseLeadConvertConversionResult {

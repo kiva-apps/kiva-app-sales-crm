@@ -9,11 +9,11 @@ import { useWebphoneRuntimeSettings } from './use-webphone-config'
 
 const getConfig = vi.fn()
 
-vi.mock('@docyrus/signin', () => ({
-  useDocyrusClient: () => ({})
+vi.mock('@kivacore/signin', () => ({
+  useKivaClient: () => ({})
 }))
 
-vi.mock('@docyrus/app-utils', () => ({
+vi.mock('@kivacore/app-utils', () => ({
   createAppConfigClient: () => ({
     get: getConfig
   })

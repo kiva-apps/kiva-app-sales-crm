@@ -10,7 +10,7 @@ import {
   useState
 } from 'react'
 
-import { type DataSourceField } from '@docyrus/app-utils'
+import { type DataSourceField } from '@kivacore/app-utils'
 
 import type { RuleGroupType } from 'react-querybuilder'
 
@@ -131,7 +131,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
-import { normalizeSavedViewFilterQuery } from '@/lib/docyrus-filter-normalization'
+import { normalizeSavedViewFilterQuery } from '@/lib/kiva-filter-normalization'
 import { cn } from '@/lib/utils'
 
 import { useDataExport } from '@/hooks/use-data-export'

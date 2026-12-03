@@ -6,7 +6,7 @@ import type { CellUserOption, RowChange } from '@/components/docyrus/data-grid'
 
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { Building2, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 
 import { type BaseOrganizationEntity } from '@/collections/base-organization.collection'
@@ -74,7 +74,7 @@ const COMPANY_GRID_VISIBLE_FIELDS = new Set(
 const COMPANY_GRID_COLUMNS = Object.keys(COMPANY_GRID_COLUMN_OVERRIDES)
 
 export function Companies() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   if (!client) return null
 
@@ -84,7 +84,7 @@ export function Companies() {
 function CompaniesPageInner({
   client
 }: {
-  client: NonNullable<ReturnType<typeof useDocyrusClient>>;
+  client: NonNullable<ReturnType<typeof useKivaClient>>;
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()

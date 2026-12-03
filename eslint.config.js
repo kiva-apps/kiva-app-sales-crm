@@ -1,9 +1,9 @@
 //  @ts-check
 
 import { tanstackConfig } from '@tanstack/eslint-config'
-import { baseConfig, reactConfig } from '@docyrus/rules/eslint'
+import { baseConfig, reactConfig } from '@kivacore/rules/eslint'
 
-const docyrusBaseConfig = baseConfig.map((config) => {
+const kivaBaseConfig = baseConfig.map((config) => {
   if (!config.plugins) {
     return config
   }
@@ -35,6 +35,7 @@ export default [
       'src/components/charts/**/*',
       'src/components/data-table/**/*',
       'src/components/docyrus/**/*',
+      'src/components/kiva/**/*',
       'src/components/animate-ui/**/*',
       'src/components/reui/**/*',
       'src/components/editor/**/*',
@@ -61,7 +62,7 @@ export default [
       'src/config/data-table.ts',
     ],
   },
-  ...docyrusBaseConfig,
+  ...kivaBaseConfig,
   ...reactConfig,
   {
     rules: {

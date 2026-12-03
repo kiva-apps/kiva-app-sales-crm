@@ -4,7 +4,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 
 import { PhoneCall } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 
 import { type BaseCallcenterCallEntity } from '@/collections/base_callcenter-call.collection'
 
@@ -47,7 +47,7 @@ const CALL_GRID_COLUMNS = Object.keys(CALL_GRID_COLUMN_OVERRIDES)
 const CALL_GRID_SORTING = [{ id: 'created_on', desc: true }]
 
 export function CallsPage() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   const { resolveEnum, isLoading: enumsLoading } = useWebphoneEnumResolver()
   const { t } = useTranslation()
 
@@ -88,7 +88,7 @@ function CallsPageInner({
   inboundId,
   outboundId
 }: {
-  client: NonNullable<ReturnType<typeof useDocyrusClient>>;
+  client: NonNullable<ReturnType<typeof useKivaClient>>;
   inboundId: string;
   outboundId: string;
 }) {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { type RestApiClient } from '@docyrus/api-client'
+import { type RestApiClient } from '@kivacore/api-client'
 
 import type { FullField } from 'react-querybuilder'
 
@@ -14,7 +14,7 @@ import {
   type DataSourceField,
   type DataView,
   type UpdateDataViewBody
-} from '@docyrus/app-utils'
+} from '@kivacore/app-utils'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { type DataGridViewSelectProps } from '@/components/docyrus/data-grid-view-select'

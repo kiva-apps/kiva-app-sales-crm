@@ -4,7 +4,7 @@ import {
   createTemplateEngine,
   type DateUtils,
   type NumberUtils,
-} from '@docyrus/app-utils'
+} from '@kivacore/app-utils'
 
 import { type ExtraHandlebarsHelper } from '../types'
 import {
@@ -48,13 +48,13 @@ export interface EditorTemplateEngineConfig {
    */
   extraJsonataBindings?: Record<string, unknown>
   /**
-   * Locale-aware date utilities from `@docyrus/app-utils`. When provided,
+   * Locale-aware date utilities from `@kivacore/app-utils`. When provided,
    * `createTemplateEngine` registers locale-aware `formatDate` / `formatDateTime`
    * helpers. Without it the editor's standalone `formatDate` is used as a fallback.
    */
   dateUtils?: DateUtils
   /**
-   * Locale-aware number utilities from `@docyrus/app-utils`. When provided,
+   * Locale-aware number utilities from `@kivacore/app-utils`. When provided,
    * `createTemplateEngine` registers a locale-aware `formatNumber` helper.
    * Without it the editor's standalone `formatNumber` is used as a fallback.
    */
@@ -78,7 +78,7 @@ export interface EditorTemplateEngine {
 /**
  * Create an isolated Handlebars engine for the HtmlTemplateEditor.
  *
- * Delegates to `@docyrus/app-utils`'s `createTemplateEngine` which handles the
+ * Delegates to `@kivacore/app-utils`'s `createTemplateEngine` which handles the
  * base helper set (formula/JSONata, repeat, sum, path, json,
  * formatDurationAsTime/Words/Hours, formatNumberToWords, and locale-aware
  * formatDate/formatDateTime/formatNumber when dateUtils/numberUtils are supplied).

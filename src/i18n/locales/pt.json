@@ -21,7 +21,7 @@
   },
   "sidebar": {
     "appName": "Sales CRM",
-    "appDescription": "por Docyrus",
+    "appDescription": "por KIVA",
     "myProfile": "Meu perfil",
     "changePassword": "Alterar senha",
     "theme": "Tema",
@@ -31,9 +31,9 @@
   "auth": {
     "loading": "Carregando...",
     "redirecting": "Redirecionando...",
-    "signInWithDocyrus": "Entrar com Docyrus",
+    "signInWithKiva": "Entrar com KIVA",
     "appTitle": "React Web Application Example",
-    "appSubtitle": "Desenvolvido com Docyrus Platform",
+    "appSubtitle": "Desenvolvido com KivaCore",
     "signedOut": "Você foi desconectado",
     "signedOutDescription": "Você pode fechar esta aba ou",
     "signInAgain": "entrar novamente",

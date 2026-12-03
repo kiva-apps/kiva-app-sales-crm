@@ -5,7 +5,7 @@ Bu playbook hedef projede AI agent'ın izleyeceği uygulama sırasıdır.
 ## A. Hazırlık
 
 1. Repo yapısını incele.
-2. Auth provider var mı kontrol et: `@docyrus/signin` tercih edilir.
+2. Auth provider var mı kontrol et: `@kivacore/signin` tercih edilir.
 3. Generated collections var mı kontrol et.
 4. TanStack Query kullanımı ve query key düzenini öğren.
 5. Mevcut customer/contact/ticket detail komponentini bul.

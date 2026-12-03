@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { normalizeSavedViewFilterQuery } from './docyrus-filter-normalization'
+import { normalizeSavedViewFilterQuery } from './kiva-filter-normalization'
 
 describe('normalizeSavedViewFilterQuery', () => {
   it('strips query-builder-only fields and maps display operators', () => {

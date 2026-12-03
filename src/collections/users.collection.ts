@@ -1,6 +1,6 @@
 // Generated collection for users
 import { useMemo } from 'react'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 
 export interface UserEntity {
   /** ID */
@@ -240,7 +240,7 @@ export interface UserTenantDto {
 }
 
 export function useUsersCollection() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   // Memoized so the returned object's identity is stable across renders.
   // Same rationale as the data-source collection hooks — see the comment

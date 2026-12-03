@@ -21,7 +21,7 @@
   },
   "sidebar": {
     "appName": "Sales CRM",
-    "appDescription": "από Docyrus",
+    "appDescription": "από KIVA",
     "myProfile": "Το προφίλ μου",
     "changePassword": "Αλλαγή κωδικού",
     "theme": "Θέμα",
@@ -31,9 +31,9 @@
   "auth": {
     "loading": "Φόρτωση...",
     "redirecting": "Ανακατεύθυνση...",
-    "signInWithDocyrus": "Σύνδεση με Docyrus",
+    "signInWithKiva": "Σύνδεση με KIVA",
     "appTitle": "React Web Application Example",
-    "appSubtitle": "Με την υποστήριξη του Docyrus Platform",
+    "appSubtitle": "Με την υποστήριξη του KivaCore",
     "signedOut": "Αποσυνδεθήκατε",
     "signedOutDescription": "Μπορείτε να κλείσετε αυτήν την καρτέλα ή",
     "signInAgain": "να συνδεθείτε ξανά",

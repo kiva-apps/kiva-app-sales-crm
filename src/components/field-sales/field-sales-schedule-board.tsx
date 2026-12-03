@@ -7,7 +7,7 @@ import { format } from 'date-fns'
 import { MapPinned, Trash2 } from 'lucide-react'
 
 import {
-  Map as DocyrusMap,
+  Map as KivaMap,
   MapMarker,
   MapPolyline,
   MapPopup,
@@ -895,7 +895,7 @@ t
             <div className="border-b lg:border-r lg:border-b-0">
               {selectedDayLocationEntries.length > 0 ? (
                 <div className="h-[42vh] min-h-[320px] lg:h-[68vh]">
-                  <DocyrusMap
+                  <KivaMap
                     ref={selectedDayMapRef}
                     center={selectedDayMarkerPoints[0] ?? [39, 35]}
                     zoom={13}
@@ -942,7 +942,7 @@ t
                         </MapPopup>
                       </MapMarker>
                     ))}
-                  </DocyrusMap>
+                  </KivaMap>
                 </div>
               ) : (
                 <div className="flex h-[42vh] min-h-[320px] items-center justify-center px-6 text-center text-sm text-muted-foreground lg:h-[68vh]">

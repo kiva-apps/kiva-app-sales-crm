@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { useNavigate } from '@tanstack/react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import {
@@ -198,7 +198,7 @@ export function QuoteCreateWizard({
   const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   const salesOrderCollection = useBaseCrmSalesOrderCollection()
   const salesOrderItemCollection = useBaseCrmSalesOrderItemCollection()
   const locale = useUiLocale()

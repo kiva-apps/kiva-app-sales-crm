@@ -1,5 +1,5 @@
 /*
- * Canonical source of all available Docyrus icons.
+ * Canonical source of all available KIVA icons.
  * Used by: IconGallery, AvatarSelect, discover-icons script.
  */
 

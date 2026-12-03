@@ -1,8 +1,8 @@
 import { useRouter } from '@tanstack/react-router'
 import {
-  useDocyrusHostNavigation,
-  useDocyrusHostNotification
-} from '@docyrus/signin'
+  useKivaHostNavigation,
+  useKivaHostNotification
+} from '@kivacore/signin'
 import { toast } from 'sonner'
 
 /**
@@ -14,7 +14,7 @@ import { toast } from 'sonner'
  *   as toasts.
  *
  * Route → Host sync (app reporting its own route back to the shell address bar)
- * is enabled via the `syncRouteToHost` prop on `DocyrusAuthProvider`.
+ * is enabled via the `syncRouteToHost` prop on `KivaAuthProvider`.
  *
  * All hooks are no-ops outside iframe mode, so this is safe to mount
  * unconditionally.
@@ -22,7 +22,7 @@ import { toast } from 'sonner'
 export function useHostBridge() {
   const router = useRouter()
 
-  useDocyrusHostNavigation(({ url }) => {
+  useKivaHostNavigation(({ url }) => {
     if (!url) return
 
     /*
@@ -41,7 +41,7 @@ export function useHostBridge() {
     }
   })
 
-  useDocyrusHostNotification((notification) => {
+  useKivaHostNotification((notification) => {
     toast(notification.subject, {
       description: notification.message
     })

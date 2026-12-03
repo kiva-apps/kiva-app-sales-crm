@@ -10,8 +10,8 @@ export type TranslateFn = (key: string, fallback: string) => string
  * Provider-agnostic — works with any i18n library:
  *
  * ```tsx
- * // @docyrus/i18n
- * const { t } = useDocyrusI18n();
+ * // @kivacore/i18n
+ * const { t } = useKivaI18n();
  * <UiTranslationProvider t={t}> ... </UiTranslationProvider>
  *
  * // react-i18next
@@ -28,7 +28,7 @@ export const UiTranslationContext = createContext<{ t: TranslateFn } | null>(
 const fallbackT: TranslateFn = (_key, fallback) => fallback
 
 /**
- * Safe i18n hook for Docyrus UI components.
+ * Safe i18n hook for Kiva UI components.
  *
  * Reads translations from `<UiTranslationProvider>` when available.
  * Falls back to English (the `fallback` parameter) when no provider is present.
@@ -53,7 +53,7 @@ interface UiTranslationProviderProps {
 }
 
 /**
- * Bridges any i18n provider to Docyrus UI components.
+ * Bridges any i18n provider to Kiva UI components.
  *
  * Wrap your app with this provider and pass any `t` function.
  * Components will use it for translations, falling back to English when absent.

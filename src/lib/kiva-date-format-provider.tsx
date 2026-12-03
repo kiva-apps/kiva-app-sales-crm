@@ -2,11 +2,11 @@
 
 import { type ReactNode, useCallback, useMemo } from 'react'
 
-import { type RestApiClient } from '@docyrus/api-client'
+import { type RestApiClient } from '@kivacore/api-client'
 
 import type { DateFormatFn } from './use-date-format'
 
-import { getTenantPreferences } from '@docyrus/app-utils'
+import { getTenantPreferences } from '@kivacore/app-utils'
 import { useQuery } from '@tanstack/react-query'
 
 import { DateFormatProvider } from './use-date-format'
@@ -17,7 +17,7 @@ import { DateFormatProvider } from './use-date-format'
  * Without a `<DateFormatProvider>` mounted, `useDateFormat()` falls back to a
  * raw-string formatter — which renders ISO timestamps verbatim, "T" and all
  * (e.g. `2026-06-17T08:30:00Z`). Mounting this once at the app root wires clean,
- * locale-aware date/time formatting into every Docyrus UI surface that reads
+ * locale-aware date/time formatting into every Kiva UI surface that reads
  * `useDateFormat()`: data-grid cells, value renderers, form fields, filter
  * chips, etc.
  *
@@ -85,15 +85,15 @@ function createIntlFormatter(
   }
 }
 
-export interface DocyrusDateFormatProviderProps {
+export interface KivaDateFormatProviderProps {
   client: RestApiClient;
   children: ReactNode;
 }
 
-export function DocyrusDateFormatProvider({
+export function KivaDateFormatProvider({
   client,
   children
-}: DocyrusDateFormatProviderProps) {
+}: KivaDateFormatProviderProps) {
   /*
    * Tenant preferences rarely change within a session, so cache them
    * aggressively. Only `locale` is consumed here; everything still renders

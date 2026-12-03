@@ -9,7 +9,7 @@ import {
   useState
 } from 'react'
 
-import { type DataSourceField } from '@docyrus/app-utils'
+import { type DataSourceField } from '@kivacore/app-utils'
 import { type UniqueIdentifier } from '@dnd-kit/core'
 
 import type { RuleGroupType } from 'react-querybuilder'
@@ -51,7 +51,7 @@ import {
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { normalizeSavedViewFilterQuery } from '@/lib/docyrus-filter-normalization'
+import { normalizeSavedViewFilterQuery } from '@/lib/kiva-filter-normalization'
 import { cn } from '@/lib/utils'
 
 import {

@@ -26,7 +26,7 @@ const PROFILE_COLUMNS = [
 ] as Array<string>
 
 /**
- * The current Docyrus user's agent telephony profile. Drives WebRTC readiness
+ * The current KIVA user's agent telephony profile. Drives WebRTC readiness
  * and the SIP credentials. Returns null when the user has no profile (→ dial
  * stays disabled with a "phone settings missing" message).
  */

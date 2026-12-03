@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
 import { useTranslation } from 'react-i18next'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { toast } from 'sonner'
 import { Loader2, Paperclip } from 'lucide-react'
 
@@ -60,7 +60,7 @@ export function QuoteEmailDialog({
   attachmentName
 }: QuoteEmailDialogProps) {
   const { t } = useTranslation()
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   const composer = useDocyrusEmailComposer({
     client: client!,

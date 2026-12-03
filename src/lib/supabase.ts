@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 /*
  * Storage-only Supabase client.
  *
- * The app never signs in to Supabase. It forwards the session token the Docyrus
+ * The app never signs in to Supabase. It forwards the session token the KIVA
  * shell hands it through the `accessToken` hook supabase-js exposes for
  * third-party authentication, which takes the client's own auth namespace out of
  * play: no stored session, and no refresh timer that could race the shell's own.

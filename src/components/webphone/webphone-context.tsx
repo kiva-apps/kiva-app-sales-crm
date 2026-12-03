@@ -13,7 +13,7 @@ import { type WrapupSubmitInput } from '@/lib/webphone/wrapup'
 
 import type { WebphoneReadinessReason } from '@/lib/webphone/runtime'
 
-import { useDocyrusAuth } from '@docyrus/signin'
+import { useKivaAuth } from '@kivacore/signin'
 
 import { useAppModules } from '@/hooks/use-app-config'
 import { isModuleEnabled } from '@/lib/app-config'
@@ -103,7 +103,7 @@ const WebphoneContext = createContext<WebphoneContextValue | null>(null)
  * @docyrus: [[architecture#Webphone (Callcenter WebRTC) Module]]
  */
 export function WebphoneProvider({ children }: { children: ReactNode }) {
-  const { status } = useDocyrusAuth()
+  const { status } = useKivaAuth()
   const { data: modules } = useAppModules()
   const enabled = isModuleEnabled(modules, 'webphone')
 

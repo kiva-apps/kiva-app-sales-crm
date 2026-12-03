@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-import { useDocyrusAuth } from '@docyrus/signin'
+import { useKivaAuth } from '@kivacore/signin'
 
 import type { UploadedFileInfo } from '@/components/docyrus/data-import-wizard'
 import {
@@ -24,7 +24,7 @@ import { useMyInfo } from './use-users'
 export function useImportFileUploader():
   | ((file: File) => Promise<UploadedFileInfo>)
   | undefined {
-  const { tokens } = useDocyrusAuth()
+  const { tokens } = useKivaAuth()
   const accessToken = tokens?.accessToken ?? null
   const canUpload = useMemo(
     () => isImportUploadConfigured && isTenantStorageToken(accessToken),

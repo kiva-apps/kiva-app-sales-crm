@@ -6,7 +6,7 @@ import { type RowChange } from '@/components/docyrus/data-grid'
 
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { FileText, Pencil, Trash2, Upload } from 'lucide-react'
 
 import type { BaseCrmSalesOrderEntity } from '@/collections/base_crm-sales_order.collection'
@@ -63,7 +63,7 @@ const SALES_ORDER_GRID_VISIBLE_FIELDS = new Set(
 const SALES_ORDER_GRID_COLUMNS = Object.keys(SALES_ORDER_GRID_COLUMN_OVERRIDES)
 
 export function SalesOrders() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   if (!client) return null
 
@@ -73,7 +73,7 @@ export function SalesOrders() {
 function SalesOrdersPageInner({
   client
 }: {
-  client: NonNullable<ReturnType<typeof useDocyrusClient>>;
+  client: NonNullable<ReturnType<typeof useKivaClient>>;
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()

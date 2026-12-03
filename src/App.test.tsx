@@ -2,11 +2,11 @@ import type { ReactNode } from 'react'
 
 import { describe, expect, test, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { DocyrusAuthProvider } from '@docyrus/signin'
+import { KivaAuthProvider } from '@kivacore/signin'
 
 import App from './App.tsx'
 
-vi.mock('@docyrus/theme-provider', () => ({
+vi.mock('@kivacore/theme-provider', () => ({
   ThemeProvider: ({ children }: { children: ReactNode }) => <>{children}</>,
   useTheme: () => ({
     theme: 'light',
@@ -58,8 +58,8 @@ vi.mock('./components/webphone/webphone-widget', () => ({
   WebphoneWidget: () => null
 }))
 
-vi.mock('./lib/docyrus-date-format-provider', () => ({
-  DocyrusDateFormatProvider: ({ children }: { children: ReactNode }) => (
+vi.mock('./lib/kiva-date-format-provider', () => ({
+  KivaDateFormatProvider: ({ children }: { children: ReactNode }) => (
     <>{children}</>
   )
 }))
@@ -79,9 +79,9 @@ vi.mock('./hooks/docyrus/use-ui-translation', () => ({
 describe('App', () => {
   test('renders login form when not authenticated', async () => {
     render(
-      <DocyrusAuthProvider>
+      <KivaAuthProvider>
         <App />
-      </DocyrusAuthProvider>
+      </KivaAuthProvider>
     )
     expect(await screen.findByRole('button')).toBeDefined()
   })

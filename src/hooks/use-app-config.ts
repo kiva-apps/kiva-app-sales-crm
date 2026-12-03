@@ -3,8 +3,8 @@ import { type AppModulesConfig } from '@/lib/app-config'
 import { useMemo } from 'react'
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useDocyrusClient } from '@docyrus/signin'
-import { createAppConfigClient } from '@docyrus/app-utils'
+import { useKivaClient } from '@kivacore/signin'
+import { createAppConfigClient } from '@kivacore/app-utils'
 import { toast } from 'sonner'
 
 import { APP_CONFIG_APP_ID, getAppModulesConfig } from '@/lib/app-config'
@@ -17,7 +17,7 @@ export const APP_CONFIG_QUERY_KEY = ['app-config', 'record', APP_CONFIG_APP_ID] 
  * under unrelated cache keys.
  */
 export function useAppConfigRecord() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   return useQuery({
     queryKey: APP_CONFIG_QUERY_KEY,
@@ -60,7 +60,7 @@ export function useAppModules() {
 }
 
 export function useUpdateAppModules() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   const queryClient = useQueryClient()
 
   return useMutation({

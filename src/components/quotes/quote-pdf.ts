@@ -1,4 +1,4 @@
-import { type RestApiClient } from '@docyrus/api-client'
+import { type RestApiClient } from '@kivacore/api-client'
 
 import { numberToWordsTR } from '@/components/docyrus/html-template-editor'
 import { createEditorTemplateEngine } from '@/components/docyrus/html-template-editor/lib/editor-template-engine'

@@ -44,7 +44,7 @@ const FALLBACK_AGENT: AgentProfile = {
 
 /**
  * Combined REST client surface the editor agent needs. Any client implementing
- * GET / POST / PATCH / DELETE works — typically `@docyrus/api-client`'s
+ * GET / POST / PATCH / DELETE works — typically `@kivacore/api-client`'s
  * `RestApiClient`.
  */
 export type EditorAgentClient = DocyrusAgentInfoClient &
@@ -91,7 +91,7 @@ export interface EditorAgentProps {
   onClose: () => void
   /**
    * Authenticated REST client. Must support GET / POST / PATCH / DELETE.
-   * Typically `useDocyrusAuth().client` from `@docyrus/signin`.
+   * Typically `useDocyrusAuth().client` from `@kivacore/signin`.
    */
   client: EditorAgentClient | null | undefined
   /** Authenticated user. Drives senderName + thread userId scoping. */

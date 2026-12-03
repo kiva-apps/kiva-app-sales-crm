@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react'
 
 import { useQuery } from '@tanstack/react-query'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 
 import { EMPTY_DOC, normalizeQuoteDoc } from '@/components/quotes/quote-doc'
 import {
@@ -50,7 +50,7 @@ export interface UseQuotePdfResult {
  * @docyrus: [[features#Quotes (Teklif)]]
  */
 export function useQuotePdf(quoteId?: string): UseQuotePdfResult {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   const { formatDate } = useDateFormat()
   const uiLocale = useUiLocale()
   const locale = uiLocale === 'en' ? 'en-US' : 'tr-TR'

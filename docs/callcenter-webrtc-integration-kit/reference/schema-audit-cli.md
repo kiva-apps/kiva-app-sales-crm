@@ -1,6 +1,6 @@
 # Schema Audit CLI Reference
 
-Bu komutlar hedef projede hiçbir şey değiştirmeden mevcut Docyrus durumunu okumak için kullanılır.
+Bu komutlar hedef projede hiçbir şey değiştirmeden mevcut KIVA durumunu okumak için kullanılır.
 
 ## 1. Ortam ve kimlik
 

@@ -43,7 +43,7 @@ function countryRef(value: unknown): CountryRef | null {
 }
 
 /**
- * Single "Location" attribute: a country picked from the Docyrus `base/country`
+ * Single "Location" attribute: a country picked from the KIVA `base/country`
  * datasource (250 seeded countries) + a free-text city. The picker searches
  * server-side via `filterKeyword` (cmdk-style, no client filtering); `country`
  * is saved as the `base/country` relation id, `city` as plain text.

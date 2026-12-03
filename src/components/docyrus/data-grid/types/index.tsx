@@ -531,7 +531,7 @@ declare module '@tanstack/react-table' {
      * Custom numeric formatter for NumberCell / CurrencyCell / PercentCell display.
      * Falls back to the built-in `formatNumberDisplayValue`. Wired by
      * `useDocyrusDataGrid` to `numberUtils.formatNumber` /
-     * `numberUtils.formatCurrency` from `@docyrus/app-utils` so cells respect
+     * `numberUtils.formatCurrency` from `@kivacore/app-utils` so cells respect
      * the tenant's locale + decimal/thousand separator preferences.
      */
     formatNumber?: (

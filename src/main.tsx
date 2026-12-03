@@ -7,16 +7,16 @@ import {
   createRoute,
   createRouter
 } from '@tanstack/react-router'
-import { DocyrusAuthProvider } from '@docyrus/signin'
-import { DocyrusDevtools } from '@docyrus/devtools'
+import { KivaAuthProvider } from '@kivacore/signin'
+import { KivaDevtools } from '@kivacore/devtools'
 import { I18nextProvider } from 'react-i18next'
-import { ThemeProvider } from '@docyrus/theme-provider'
+import { ThemeProvider } from '@kivacore/theme-provider'
 
 import * as TanStackQueryProvider from './integrations/tanstack-query/root-provider.tsx'
 import i18n from './i18n'
 import { I18nDirectionProvider } from './components/ui/i18n-direction-provider'
 import { GlobalDialogProvider } from './components/docyrus/awesome-dialog'
-import { DocyrusDevtoolsClientRegistration } from './components/devtools/docyrus-devtools-client-registration'
+import { KivaDevtoolsClientRegistration } from './components/devtools/kiva-devtools-client-registration'
 
 import './styles.css'
 import reportWebVitals from './reportWebVitals.ts'
@@ -390,7 +390,7 @@ if (rootElement && !rootElement.innerHTML) {
         colorThemeStorageKey="app-color-theme"
         defaultColorTheme="docyrus-default"
         disableTransitionOnChange>
-        <DocyrusAuthProvider
+        <KivaAuthProvider
           apiUrl={import.meta.env.VITE_API_BASE_URL}
           clientId={import.meta.env.VITE_OAUTH2_CLIENT_ID}
           redirectUri={oauthRedirectUri}
@@ -401,10 +401,10 @@ if (rootElement && !rootElement.innerHTML) {
           syncRouteToHost>
           <TanStackQueryProvider.Provider>
             {/* @docyrus: [[architecture#Root Runtime Tooling]] */}
-            <DocyrusDevtools
+            <KivaDevtools
               queryClient={TanStackQueryProvider.queryClient}
               openApiSpecPath="/openapi.json">
-              <DocyrusDevtoolsClientRegistration />
+              <KivaDevtoolsClientRegistration />
               <I18nextProvider i18n={i18n}>
                 <I18nDirectionProvider>
                   <GlobalDialogProvider persist storageKey="sales-crm-dialogs">
@@ -412,9 +412,9 @@ if (rootElement && !rootElement.innerHTML) {
                   </GlobalDialogProvider>
                 </I18nDirectionProvider>
               </I18nextProvider>
-            </DocyrusDevtools>
+            </KivaDevtools>
           </TanStackQueryProvider.Provider>
-        </DocyrusAuthProvider>
+        </KivaAuthProvider>
       </ThemeProvider>
     </StrictMode>
   )

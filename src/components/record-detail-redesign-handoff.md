@@ -1,10 +1,10 @@
-# Record Detail Redesign — Handoff Brief (Docyrus CRM)
+# Record Detail Redesign — Handoff Brief (KIVA CRM)
 
 > **How to use this file:** Paste this entire document to the Claude Code instance
-> working on the _other_ Docyrus-based CRM. It is self-contained: it explains the
+> working on the _other_ KIVA-based CRM. It is self-contained: it explains the
 > design, includes the full source of every shared component, wires them globally,
 > and gives a step-by-step recipe to migrate each detail page. The target project
-> uses the **same Docyrus React starter**, so the components below are essentially
+> uses the **same KIVA React starter**, so the components below are essentially
 > drop-in; only the per-entity data wiring (queries, field slugs, tabs) differs.
 
 ---
@@ -61,7 +61,7 @@ adjusting to the target repo's aliases):
 - `@/components/animate-ui/components/radix/dropdown-menu`.
 - `motion` package (`import { motion, AnimatePresence } from 'motion/react'`). If missing: `pnpm add motion`.
 - `lucide-react` for icons.
-- Generated collections (`useXxxCollection`) and `useDocyrusClient()` from `@docyrus/signin`.
+- Generated collections (`useXxxCollection`) and `useKivaClient()` from `@kivacore/signin`.
 - The activities/files/comments item sub-resources: `GET /v1/apps/{app}/data-sources/{ds}/items/{id}/{activities|files|comments}`.
 
 > The target project's entities/fields differ — that's the only real adaptation work

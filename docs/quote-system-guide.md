@@ -1,6 +1,6 @@
 # Quote (Teklif) System — Complete Developer Guide
 
-> **Audience.** A developer who will rebuild the Quote flow on the **same Docyrus
+> **Audience.** A developer who will rebuild the Quote flow on the **same KIVA
 > backend** but with a **different UI**. This document explains every moving part
 > — data sources, API endpoints, template authoring, the merge-data contract,
 > the pricing engine → line-item → template pipeline, client-side PDF, and the
@@ -163,7 +163,7 @@ bound to `sales_order`.
 ## 3. API surface
 
 All requests are authenticated (OAuth2 bearer). In this app they go through
-`@docyrus/api-client` (`client.get/post/patch/delete`), which unwraps the
+`@kivacore/api-client` (`client.get/post/patch/delete`), which unwraps the
 `{ success, data }` envelope inconsistently — **always handle both** `data` and
 the bare payload.
 
@@ -292,7 +292,7 @@ Response: `{ messageId, provider, accepted, rejected }`.
 ### 4.1 Authoring (Studio) — the app only reads
 
 Templates are `tenant_html_template` rows **bound to `sales_order`**, authored in
-**Docyrus Studio** (UI, or the CLI). They are HTML + CSS with `{{Handlebars}}`
+**KIVA Studio** (UI, or the CLI). They are HTML + CSS with `{{Handlebars}}`
 placeholders, plus page options (format/orientation/margins/header/footer/
 filename) and an optional data-source binding.
 
@@ -358,7 +358,7 @@ record. This is the contract between *any* UI and *any* template. Shape:
 
 The render engine (reference: `createEditorTemplateEngine` in
 `…/html-template-editor/lib/editor-template-engine.ts`, which wraps
-`@docyrus/app-utils`' `createTemplateEngine`) registers these on top of standard
+`@kivacore/app-utils`' `createTemplateEngine`) registers these on top of standard
 Handlebars (`{{#each}}`, `{{#if}}`, `{{else}}`, `@index`, `../parent`):
 
 **Formatting**

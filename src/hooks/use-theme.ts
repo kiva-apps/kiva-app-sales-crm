@@ -1,1 +1,1 @@
-export { useTheme } from '@docyrus/theme-provider'
+export { useTheme } from '@kivacore/theme-provider'

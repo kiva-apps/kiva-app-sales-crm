@@ -3,8 +3,8 @@ import type { WebphoneRuntimeSettings } from '@/lib/webphone/types'
 import { useMemo } from 'react'
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useDocyrusClient } from '@docyrus/signin'
-import { createAppConfigClient } from '@docyrus/app-utils'
+import { useKivaClient } from '@kivacore/signin'
+import { createAppConfigClient } from '@kivacore/app-utils'
 import { toast } from 'sonner'
 
 import { APP_CONFIG_APP_ID } from '@/lib/app-config'
@@ -43,7 +43,7 @@ export function useWebphoneRuntimeSettings() {
 }
 
 export function useUpdateWebphoneRuntimeSettings() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   const queryClient = useQueryClient()
 
   return useMutation({

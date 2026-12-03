@@ -5,7 +5,7 @@ import { type ColumnDef } from '@tanstack/react-table'
 import type { CellUserOption, RowChange } from '@/components/docyrus/data-grid'
 
 import { useTranslation } from 'react-i18next'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { CheckSquare, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 
 import { type BaseTaskEntity } from '@/collections/base-task.collection'
@@ -64,7 +64,7 @@ interface TaskDialogState {
 }
 
 export function Tasks() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   if (!client) return null
 
@@ -74,7 +74,7 @@ export function Tasks() {
 function TasksPageInner({
   client
 }: {
-  client: NonNullable<ReturnType<typeof useDocyrusClient>>;
+  client: NonNullable<ReturnType<typeof useKivaClient>>;
 }) {
   const { t } = useTranslation()
   const collection = useBaseTaskCollection()

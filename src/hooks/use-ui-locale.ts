@@ -8,8 +8,8 @@ import { useTranslation } from 'react-i18next'
 import { UI_I18N_LOCALES } from '@/lib/ui-i18n'
 
 /**
- * Resolves the active app language (react-i18next) to a Docyrus UI locale
- * (`UiI18nLocale`) for passing into Docyrus UI components via their `locale`
+ * Resolves the active app language (react-i18next) to a Kiva UI locale
+ * (`UiI18nLocale`) for passing into Kiva UI components via their `locale`
  * prop. Returns `undefined` when the active language is not a supported UI
  * locale, so those components fall back to their own default ('en').
  */

@@ -80,11 +80,12 @@ export default defineConfig({
       '.e2b.app',
       '.docy.app',
       '.docy.dev',
-      '.docyrus.app'
+      '.docyrus.app',
+      '.kiva.app'
     ],
     headers: {
       'Content-Security-Policy':
-        "frame-ancestors 'self' https://localhost:4200 http://localhost:5173 http://localhost:3000 https://localhost:3000 https://studio.docyrus.app https://docyrus.app https://next.docyrus.app https://docy.app https://build.docyrus.app"
+        "frame-ancestors 'self' https://localhost:4200 http://localhost:5173 http://localhost:3000 https://localhost:3000 https://studio.docyrus.app https://docyrus.app https://next.docyrus.app https://docy.app https://build.docyrus.app https://kiva.app https://*.kiva.app"
     },
     watch: {
       ignored: ['**/docyrus/**']

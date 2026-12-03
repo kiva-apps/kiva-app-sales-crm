@@ -65,7 +65,7 @@
   },
   "sidebar": {
     "appName": "Sales CRM",
-    "appDescription": "Docyrus tarafından",
+    "appDescription": "KIVA tarafından",
     "myProfile": "Profilim",
     "changePassword": "Şifre Değiştir",
     "theme": "Tema",
@@ -77,8 +77,8 @@
   "auth": {
     "loading": "Yükleniyor...",
     "redirecting": "Yönlendiriliyor...",
-    "signInWithDocyrus": "Docyrus ile Giriş Yap",
-    "appTitle": "Docyrus Satış CRM",
+    "signInWithKiva": "KIVA ile Giriş Yap",
+    "appTitle": "Satış CRM",
     "appSubtitle": "Hesabınıza erişmek için giriş yapın",
     "signedOut": "Oturumunuz kapatıldı",
     "signedOutDescription": "Bu sekmeyi kapatabilir veya",
@@ -1208,7 +1208,7 @@
     "missingRecord": "Not eklemeden önce kaydı kaydedin.",
     "loadError": "Notlar yüklenemedi.",
     "deleteTitle": "Not silinsin mi?",
-    "deleteDescription": "Bu not kayıttan kaldırılacak. Kalıcı olarak silinmek yerine Docyrus'ta arşivlenir.",
+    "deleteDescription": "Bu not kayıttan kaldırılacak. Kalıcı olarak silinmek yerine KIVA'da arşivlenir.",
     "columns": {
       "done": "Tamamlandı",
       "title": "Başlık",

@@ -65,7 +65,7 @@ interface NumberFormatProviderProps {
 }
 
 /**
- * Bridges any number formatting library (or `@docyrus/app-utils`'s
+ * Bridges any number formatting library (or `@kivacore/app-utils`'s
  * `createNumberUtils`) into Docyrus UI components. Wrap your app (or a
  * subtree) so cells / charts / value renderers pick up tenant-aware
  * formatting via `useNumberFormat()`.

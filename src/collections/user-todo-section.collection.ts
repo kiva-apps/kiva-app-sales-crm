@@ -1,7 +1,7 @@
 // Generated collection for user/todo-section
 import { useMemo } from 'react'
-import { useDocyrusClient } from '@docyrus/signin'
-import type { QueryParamValue } from '@docyrus/api-client'
+import { useKivaClient } from '@kivacore/signin'
+import type { QueryParamValue } from '@kivacore/api-client'
 import type { ICollectionListParams } from './types'
 
 export interface UserTodoSectionEntity {
@@ -43,7 +43,7 @@ export interface UserTodoSectionEntity {
 }
 
 export function useUserTodoSectionCollection() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   /*
    * Memoize the returned object so its identity is stable across renders.

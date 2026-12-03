@@ -10,7 +10,7 @@ export interface MyTenant {
 }
 
 /*
- * The Docyrus tenants the signed-in user belongs to.
+ * The KIVA tenants the signed-in user belongs to.
  *
  * Used by the lead conversion to tag the organization it creates with the
  * tenant that lead became. Listing every tenant in the system would need

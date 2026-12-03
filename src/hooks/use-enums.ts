@@ -3,8 +3,8 @@ import { useMemo } from 'react'
 import type { EnumEntity } from '@/collections/enums.collection'
 
 import { useQuery } from '@tanstack/react-query'
-import { createDataSourceClient } from '@docyrus/app-utils'
-import { useDocyrusClient } from '@docyrus/signin'
+import { createDataSourceClient } from '@kivacore/app-utils'
+import { useKivaClient } from '@kivacore/signin'
 
 import { useEnumsCollection } from '@/collections'
 
@@ -494,7 +494,7 @@ function useDataSourceFieldsWithOptions(
   dataSourceSlug: string | undefined,
   enabled: boolean
 ) {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   const dataSourcesClient = useMemo(
     () => (client ? createDataSourceClient(client) : null),
     [client]

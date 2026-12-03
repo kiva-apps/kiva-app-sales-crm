@@ -46,7 +46,7 @@ username = pbx_user_id varsa pbx_user_id, yoksa extension
 
 Aşağıdaki koşullar sağlanmadan çağrı başlatma butonu aktif olmamalıdır:
 
-- Authenticated Docyrus client var.
+- Authenticated KIVA client var.
 - Agent profile var ve `enabled !== false`.
 - `webrtc_enabled !== false`.
 - Preferred device WebRTC/WebPhone olarak çözülüyor.
@@ -112,7 +112,7 @@ type WebrtcSessionSnapshot = {
 Hedef projede runtime ayarları için önerilen sıra:
 
 1. Mevcut app config sistemi varsa onu kullan.
-2. Docyrus app config yoksa küçük bir app-level config wrapper ekle.
+2. KIVA app config yoksa küçük bir app-level config wrapper ekle.
 3. Ayarlar `.env` içinde tutulacaksa sadece non-secret runtime endpointleri konulmalı.
 4. SIP kullanıcı şifreleri `.env` veya frontend static config içinde tutulmamalı; agent profile’dan gelmeli.
 

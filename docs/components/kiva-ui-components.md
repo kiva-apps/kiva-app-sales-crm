@@ -1,12 +1,14 @@
 # Introduction
 
+> **Migration status:** these components are still installed under `src/components/docyrus/` with local CRM patches, and their exported names keep the `Docyrus` prefix for now. Do not re-install them from a registry with overwrite. See "Kiva UI migration status" in `CLAUDE.md`.
+
 URL: /docs
 
-Docyrus UI is an open-source component library built on shadcn, supporting Radix UI and Base UI.
+Kiva UI is an open-source component library built on shadcn, supporting Radix UI and Base UI.
 
-What is Docyrus UI? [#what-is-docyrus-ui]
+What is Kiva UI? [#what-is-docyrus-ui]
 
-Docyrus UI is a component distribution platform built with shadcn registry. It provides UI components, hooks, and utilities that you can install directly into your project.
+Kiva UI is a component distribution platform built with shadcn registry. It provides UI components, hooks, and utilities that you can install directly into your project.
 
 Features [#features]
 
@@ -19,7 +21,7 @@ Features [#features]
 
 Quick Start [#quick-start]
 
-Add the Docyrus registry to your `components.json`:
+Add the KIVA registry to your `components.json`:
 
 ```json
 {
@@ -831,37 +833,37 @@ CellOpts [#cellopts]
 
 A discriminated union defining the cell variant and its configuration. Set via `meta.cell` on column definitions.
 
-| Variant             | Additional Props                                     | Data Type        | Description                              |
-| ------------------- | ---------------------------------------------------- | ---------------- | ---------------------------------------- |
-| `short-text`        | â€”                                                  | `string`         | Single-line text input                   |
-| `long-text`         | â€”                                                  | `string`         | Multi-line text with expand              |
-| `email`             | â€”                                                  | `string`         | Email with mailto link                   |
-| `phone`             | â€”                                                  | `string`         | Phone number with tel link               |
-| `number`            | `min?`, `max?`, `step?`                              | `number`         | Numeric input with constraints           |
-| `currency`          | `currency?`, `min?`, `max?`, `step?`                 | `number`         | Formatted currency value                 |
-| `percent`           | `min?`, `max?`, `step?`                              | `number`         | Percentage display (0-1 range)           |
-| `url`               | â€”                                                  | `string`         | Clickable URL link                       |
-| `checkbox`          | â€”                                                  | `boolean`        | Boolean checkbox                         |
-| `switch`            | â€”                                                  | `boolean`        | Boolean toggle switch                    |
-| `select`            | `options: CellSelectOption[]`                        | `string`         | Single-select dropdown                   |
-| `status`            | `options: CellSelectOption[]`                        | `string`         | Color-coded status badge                 |
-| `enum`              | `appSlug`, `dataSourceSlug`, `fieldSlug`, `options?` | `string`         | Backend-driven enum (requires Docyrus)   |
-| `user`              | `options: CellUserOption[]`                          | `string`         | User avatar + name select                |
-| `multi-select`      | `options: CellSelectOption[]`                        | `string`         | Multi-value select with badges           |
-| `tag-select`        | `options: CellSelectOption[]`                        | `string`         | Colored tag chips                        |
-| `date`              | â€”                                                  | `string`         | Date picker (YYYY-MM-DD)                 |
-| `datetime`          | â€”                                                  | `string`         | Date + time picker (ISO 8601)            |
-| `time`              | â€”                                                  | `string`         | Time-only picker (HH:mm)                 |
-| `duration`          | â€”                                                  | `string`         | Duration display (HH:mm:ss)              |
-| `date-range`        | â€”                                                  | `string`         | Date range (start,end)                   |
-| `color`             | â€”                                                  | `string`         | Color swatch + hex picker                |
-| `icon`              | â€”                                                  | `string`         | Icon name selector                       |
-| `currency-code`     | â€”                                                  | `string`         | ISO currency code (USD, EUR, etc.)       |
-| `file`              | `maxFileSize?`, `maxFiles?`, `accept?`, `multiple?`  | `FileCellData[]` | File upload cell                         |
-| `image`             | `maxFileSize?`, `accept?`                            | `string`         | Image preview + upload                   |
-| `relation`          | `dataSourceId`, `displayField?`                      | `string`         | Related record lookup (requires Docyrus) |
-| `rating`            | `max?`                                               | `number`         | Star rating (default max: 5)             |
-| `user-multi-select` | `options: CellUserOption[]`                          | `string`         | Multi-user select with avatars           |
+| Variant             | Additional Props                                     | Data Type        | Description                           |
+| ------------------- | ---------------------------------------------------- | ---------------- | ------------------------------------- |
+| `short-text`        | â€”                                                  | `string`         | Single-line text input                |
+| `long-text`         | â€”                                                  | `string`         | Multi-line text with expand           |
+| `email`             | â€”                                                  | `string`         | Email with mailto link                |
+| `phone`             | â€”                                                  | `string`         | Phone number with tel link            |
+| `number`            | `min?`, `max?`, `step?`                              | `number`         | Numeric input with constraints        |
+| `currency`          | `currency?`, `min?`, `max?`, `step?`                 | `number`         | Formatted currency value              |
+| `percent`           | `min?`, `max?`, `step?`                              | `number`         | Percentage display (0-1 range)        |
+| `url`               | â€”                                                  | `string`         | Clickable URL link                    |
+| `checkbox`          | â€”                                                  | `boolean`        | Boolean checkbox                      |
+| `switch`            | â€”                                                  | `boolean`        | Boolean toggle switch                 |
+| `select`            | `options: CellSelectOption[]`                        | `string`         | Single-select dropdown                |
+| `status`            | `options: CellSelectOption[]`                        | `string`         | Color-coded status badge              |
+| `enum`              | `appSlug`, `dataSourceSlug`, `fieldSlug`, `options?` | `string`         | Backend-driven enum (requires KIVA)   |
+| `user`              | `options: CellUserOption[]`                          | `string`         | User avatar + name select             |
+| `multi-select`      | `options: CellSelectOption[]`                        | `string`         | Multi-value select with badges        |
+| `tag-select`        | `options: CellSelectOption[]`                        | `string`         | Colored tag chips                     |
+| `date`              | â€”                                                  | `string`         | Date picker (YYYY-MM-DD)              |
+| `datetime`          | â€”                                                  | `string`         | Date + time picker (ISO 8601)         |
+| `time`              | â€”                                                  | `string`         | Time-only picker (HH:mm)              |
+| `duration`          | â€”                                                  | `string`         | Duration display (HH:mm:ss)           |
+| `date-range`        | â€”                                                  | `string`         | Date range (start,end)                |
+| `color`             | â€”                                                  | `string`         | Color swatch + hex picker             |
+| `icon`              | â€”                                                  | `string`         | Icon name selector                    |
+| `currency-code`     | â€”                                                  | `string`         | ISO currency code (USD, EUR, etc.)    |
+| `file`              | `maxFileSize?`, `maxFiles?`, `accept?`, `multiple?`  | `FileCellData[]` | File upload cell                      |
+| `image`             | `maxFileSize?`, `accept?`                            | `string`         | Image preview + upload                |
+| `relation`          | `dataSourceId`, `displayField?`                      | `string`         | Related record lookup (requires KIVA) |
+| `rating`            | `max?`                                               | `number`         | Star rating (default max: 5)          |
+| `user-multi-select` | `options: CellUserOption[]`                          | `string`         | Multi-user select with avatars        |
 
 CellSelectOption [#cellselectoption]
 
@@ -1393,11 +1395,11 @@ API Reference [#api-reference]
 
 ---
 
-# Docyrus Icon
+# KIVA Icon
 
 URL: /docs/components/docyrus-icon
 
-Docyrus Icon component with multiple variants and sizes.
+KIVA Icon component with multiple variants and sizes.
 
 <ComponentPreview registryName="@docyrus/ui-docyrus-icon">
   <DocyrusIconDemo />
@@ -1735,7 +1737,7 @@ Text & Content [#text--content]
 | `field-url`      | `UrlFormField`      | URL input with `https://` placeholder |
 | `field-phone`    | `PhoneFormField`    | Phone number with mask input          |
 | `field-color`    | `ColorFormField`    | Color picker with hex input           |
-| `field-icon`     | `IconFormField`     | Icon picker (Docyrus icon set)        |
+| `field-icon`     | `IconFormField`     | Icon picker (KIVA icon set)           |
 
 Numbers [#numbers]
 
@@ -1891,7 +1893,7 @@ EnumOption [#enumoption]
 | `id`         | `string` | Option identifier                  |
 | `name`       | `string` | Display label                      |
 | `color`      | `string` | Color indicator (hex)              |
-| `icon`       | `string` | Docyrus icon name                  |
+| `icon`       | `string` | KIVA icon name                     |
 | `slug`       | `string` | Slug value (used by EnumFormField) |
 | `sort_order` | `number` | Display order                      |
 
@@ -1913,7 +1915,7 @@ URL: /docs/components
 
 Production-ready UI components built with React, TypeScript, Tailwind CSS v4, and CVA variants.
 
-Browse all available Docyrus UI components.
+Browse all available Kiva UI components.
 
 Available Components [#available-components]
 
@@ -2369,7 +2371,7 @@ Visual [#visual]
 | Type          | Component    | Description                 |
 | ------------- | ------------ | --------------------------- |
 | `field-color` | `ColorValue` | Color swatch with hex value |
-| `field-icon`  | `IconValue`  | Rendered Docyrus icon       |
+| `field-icon`  | `IconValue`  | Rendered KIVA icon          |
 
 Files & Media [#files--media]
 
@@ -2445,7 +2447,7 @@ EnumOption [#enumoption]
 | `id`         | `string` | Option identifier     |
 | `name`       | `string` | Display label         |
 | `color`      | `string` | Color indicator (hex) |
-| `icon`       | `string` | Docyrus icon name     |
+| `icon`       | `string` | KIVA icon name        |
 | `slug`       | `string` | Slug value            |
 | `sort_order` | `number` | Display order         |
 
@@ -2455,11 +2457,11 @@ EnumOption [#enumoption]
 
 URL: /docs/guide/accessibility
 
-How Docyrus UI approaches accessibility and motion preferences.
+How Kiva UI approaches accessibility and motion preferences.
 
 Built on accessible primitives [#built-on-accessible-primitives]
 
-Every Docyrus UI component is built on top of Radix UI primitives, which provide robust accessibility out of the box. This means proper ARIA attributes, keyboard navigation, focus management, and screen reader support are handled at the foundation level â€” not bolted on afterward.
+Every Kiva UI component is built on top of Radix UI primitives, which provide robust accessibility out of the box. This means proper ARIA attributes, keyboard navigation, focus management, and screen reader support are handled at the foundation level â€” not bolted on afterward.
 
 You don't need to manually add `role`, `aria-label`, or keyboard event handlers for standard interactions. The primitives take care of it.
 
@@ -2491,7 +2493,7 @@ export default function RootLayout({ children }) {
 
 Keyboard navigation [#keyboard-navigation]
 
-All interactive Docyrus UI components support full keyboard navigation following WAI-ARIA authoring practices. This includes:
+All interactive Kiva UI components support full keyboard navigation following WAI-ARIA authoring practices. This includes:
 
 - **Focus indicators** â€” Visible focus rings on all interactive elements
 - **Arrow key navigation** â€” Move between items in menus, tabs, and lists
@@ -2512,9 +2514,9 @@ Resources [#resources]
 
 URL: /docs/guide/cli
 
-The Docyrus CLI for authentication, project scaffolding, and component management.
+The KIVA CLI for authentication, project scaffolding, and component management.
 
-The `@docyrus/cli` is a command-line tool that handles authentication, project creation, and component installation from the Docyrus registry.
+The `@docyrus/cli` is a command-line tool that handles authentication, project creation, and component installation from the KIVA registry.
 
 Installation [#installation]
 
@@ -2598,7 +2600,7 @@ Code Generation [#code-generation]
 
 | Command                      | Description                                              |
 | ---------------------------- | -------------------------------------------------------- |
-| `docyrus generate api-spec`  | Download OpenAPI spec from the Docyrus API               |
+| `docyrus generate api-spec`  | Download OpenAPI spec from the KIVA API                  |
 | `docyrus generate db [spec]` | Generate TanStack Query collections from an OpenAPI spec |
 
 System [#system]
@@ -2633,12 +2635,12 @@ docyrus generate db openapi.json --output src/
 
 URL: /docs/guide/distributions
 
-Other component distributions that complement Docyrus UI.
+Other component distributions that complement Kiva UI.
 
-Docyrus UI is built on top of the shadcn ecosystem and works alongside other component distributions. Here are some libraries that complement or inspired our work.
+Kiva UI is built on top of the shadcn ecosystem and works alongside other component distributions. Here are some libraries that complement or inspired our work.
 
 <Cards>
-  <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="none"><path d="M208 128l-80 80" stroke="currentColor" strokeWidth="25" strokeLinecap="round" /><path d="M192 40L40 192" stroke="currentColor" strokeWidth="25" strokeLinecap="round" /></svg>} title="shadcn/ui" description="The foundation of Docyrus UI. Pioneered the copy-first component distribution model with beautifully designed components built on Radix UI and Tailwind CSS." href="https://ui.shadcn.com" external />
+  <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="none"><path d="M208 128l-80 80" stroke="currentColor" strokeWidth="25" strokeLinecap="round" /><path d="M192 40L40 192" stroke="currentColor" strokeWidth="25" strokeLinecap="round" /></svg>} title="shadcn/ui" description="The foundation of Kiva UI. Pioneered the copy-first component distribution model with beautifully designed components built on Radix UI and Tailwind CSS." href="https://ui.shadcn.com" external />
 
 <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><path d="M16 8h.01" /><path d="M8 8h.01" /><path d="M8 16h.01" /><path d="M16 16h.01" /></svg>} title="DiceUI" description="An open-source collection of accessible, unstyled components built on Radix UI. Provides compound components like combobox, file upload, kanban, and more." href="https://diceui.com" external />
 </Cards>
@@ -2649,19 +2651,19 @@ Docyrus UI is built on top of the shadcn ecosystem and works alongside other com
 
 URL: /docs/guide
 
-Docyrus UI is an open-source component distribution built with React, TypeScript, Tailwind CSS, and the shadcn registry.
+Kiva UI is an open-source component distribution built with React, TypeScript, Tailwind CSS, and the shadcn registry.
 
-What is Docyrus UI? [#what-is-docyrus-ui]
+What is Kiva UI? [#what-is-docyrus-ui]
 
-Docyrus UI is an open-source component distribution â€” not an installable NPM library. Built with React, TypeScript, Tailwind CSS v4, and the shadcn registry, it provides production-ready UI components, hooks, and utilities that you copy directly into your codebase.
+Kiva UI is an open-source component distribution â€” not an installable NPM library. Built with React, TypeScript, Tailwind CSS v4, and the shadcn registry, it provides production-ready UI components, hooks, and utilities that you copy directly into your codebase.
 
-Inspired by the shadcn/ui philosophy, Docyrus UI gives you full ownership and control over every component. No wrapper overhead, no version lock-in â€” just open code that lives in your project.
+Inspired by the shadcn/ui philosophy, Kiva UI gives you full ownership and control over every component. No wrapper overhead, no version lock-in â€” just open code that lives in your project.
 
 Not a library â€” an open component distribution [#not-a-library--an-open-component-distribution]
 
 Traditional UI libraries ship as NPM packages you import. When something doesn't fit, you're stuck waiting for a PR or working around the API.
 
-Docyrus UI takes a different approach. Every component is installed as source code into your project. You own it, you modify it, you style it however you want. The registry simply delivers the starting point.
+Kiva UI takes a different approach. Every component is installed as source code into your project. You own it, you modify it, you style it however you want. The registry simply delivers the starting point.
 
 What's included [#whats-included]
 
@@ -2671,13 +2673,13 @@ What's included [#whats-included]
 
 - **Utilities** â€” Helper functions for class name merging, type-safe operations, and other everyday needs.
 
-- **Icons** â€” Docyrus Icon system with support for Font Awesome, Huge Icons, and custom icon sets via CDN.
+- **Icons** â€” KIVA Icon system with support for Font Awesome, Huge Icons, and custom icon sets via CDN.
 
-Why Docyrus UI? [#why-docyrus-ui]
+Why Kiva UI? [#why-docyrus-ui]
 
 - **Open source and copy-first** â€” Every component lives in your codebase. Full ownership, zero lock-in.
 
-- **Built on shadcn registry** â€” Install components with the `shadcn` CLI or the Docyrus CLI. Same workflow you already know.
+- **Built on shadcn registry** â€” Install components with the `shadcn` CLI or the KIVA CLI. Same workflow you already know.
 
 - **Tailwind CSS v4** â€” Designed from the ground up for Tailwind CSS v4 with CSS-based configuration and modern utility classes.
 
@@ -2693,11 +2695,11 @@ Why Docyrus UI? [#why-docyrus-ui]
 
 URL: /docs/guide/installation
 
-How to install and set up Docyrus UI components in your project.
+How to install and set up Kiva UI components in your project.
 
 Prerequisites [#prerequisites]
 
-Docyrus UI components are distributed via the shadcn registry. Before you start, make sure your project has shadcn/ui initialized.
+Kiva UI components are distributed via the shadcn registry. Before you start, make sure your project has shadcn/ui initialized.
 
 If you haven't set up shadcn/ui yet, run the init command to create a `components.json` configuration file in your project root:
 
@@ -2705,9 +2707,9 @@ If you haven't set up shadcn/ui yet, run the init command to create a `component
 npx shadcn@latest init
 ```
 
-Add the Docyrus registry [#add-the-docyrus-registry]
+Add the KIVA registry [#add-the-docyrus-registry]
 
-Add the Docyrus registry to your `components.json` file so the CLI knows where to fetch components from:
+Add the KIVA registry to your `components.json` file so the CLI knows where to fetch components from:
 
 ```json title="components.json"
 {
@@ -2721,11 +2723,11 @@ Add the Docyrus registry to your `components.json` file so the CLI knows where t
 
 Add components [#add-components]
 
-You can install components using either the **Docyrus CLI** or the **shadcn CLI**.
+You can install components using either the **KIVA CLI** or the **shadcn CLI**.
 
-<Tabs items={["Docyrus CLI", "shadcn CLI"]}>
+<Tabs items={["KIVA CLI", "shadcn CLI"]}>
 <Tab>
-The Docyrus CLI provides a streamlined experience with shorter command names:
+The KIVA CLI provides a streamlined experience with shorter command names:
 
     ```bash
     # Install a component
@@ -2786,16 +2788,16 @@ Components are installed as source code â€” you can freely modify, extend, 
 
 URL: /docs/guide/packages
 
-Official Docyrus NPM packages for authentication, API integration, code generation, and developer tooling.
+Official KIVA NPM packages for authentication, API integration, code generation, and developer tooling.
 
-All `@docyrus/*` packages are published on NPM and designed to work together. They cover authentication, API integration, code generation, and developer tooling for Docyrus-powered applications.
+All `@docyrus/*` packages are published on NPM and designed to work together. They cover authentication, API integration, code generation, and developer tooling for KIVA-powered applications.
 
 Core [#core]
 
 <Cards>
-  <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg>} title="@docyrus/api-client" description="A modern, type-safe API client for JavaScript and TypeScript with support for multiple backend types, streaming, error handling, and token management." href="https://www.npmjs.com/package/@docyrus/api-client" external />
+  <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg>} title="@kivacore/api-client" description="A modern, type-safe API client for JavaScript and TypeScript with support for multiple backend types, streaming, error handling, and token management." href="https://www.npmjs.com/package/@kivacore/api-client" external />
 
-<Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>} title="@docyrus/signin" description="Authentication provider for Docyrus apps. Supports React, Vue, Electron, and Next.js SSR with OAuth2 and session management." href="https://www.npmjs.com/package/@docyrus/signin" external />
+<Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>} title="@kivacore/signin" description="Authentication provider for KIVA apps. Supports React, Vue, Electron, and Next.js SSR with OAuth2 and session management." href="https://www.npmjs.com/package/@kivacore/signin" external />
 
 <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>} title="@docyrus/i18n" description="Internationalization provider with API-based and static translation support, cookie-based locale persistence, and variable interpolation." href="https://www.npmjs.com/package/@docyrus/i18n" external />
 </Cards>
@@ -2803,19 +2805,19 @@ Core [#core]
 Dev Tools [#dev-tools]
 
 <Cards>
-  <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>} title="@docyrus/tanstack-db-generator" description="Code generator for TanStack Query and database integration. Generates typed collections from OpenAPI specs for the Docyrus API." href="https://www.npmjs.com/package/@docyrus/tanstack-db-generator" external />
+  <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>} title="@kivacore/tanstack-db-generator" description="Code generator for TanStack Query and database integration. Generates typed collections from OpenAPI specs for the KIVA API." href="https://www.npmjs.com/package/@kivacore/tanstack-db-generator" external />
 
-<Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg>} title="@docyrus/rules" description="Shared ESLint and Biome configurations for Docyrus projects. Provides consistent linting and formatting rules across your codebase." href="https://www.npmjs.com/package/@docyrus/rules" external />
+<Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg>} title="@kivacore/rules" description="Shared ESLint and Biome configurations for KIVA projects. Provides consistent linting and formatting rules across your codebase." href="https://www.npmjs.com/package/@kivacore/rules" external />
 </Cards>
 
 Utilities [#utilities]
 
 <Cards>
-  <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg>} title="@docyrus/addin-client" description="Client for embedded add-ins to communicate with the host app from an iframe using postMessage. Handles handshake, RPC calls, and event dispatching." href="https://www.npmjs.com/package/@docyrus/addin-client" external />
+  <Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg>} title="@kivacore/addin-client" description="Client for embedded add-ins to communicate with the host app from an iframe using postMessage. Handles handshake, RPC calls, and event dispatching." href="https://www.npmjs.com/package/@kivacore/addin-client" external />
 
-<Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z" /><line x1="6" x2="18" y1="17" y2="17" /></svg>} title="@docyrus/logo-asset-generator" description="CLI tool to generate favicon and app icons from a source logo. Produces all required sizes for web, iOS, and Android." href="https://www.npmjs.com/package/@docyrus/logo-asset-generator" external />
+<Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z" /><line x1="6" x2="18" y1="17" y2="17" /></svg>} title="@kivacore/logo-asset-generator" description="CLI tool to generate favicon and app icons from a source logo. Produces all required sizes for web, iOS, and Android." href="https://www.npmjs.com/package/@kivacore/logo-asset-generator" external />
 
-<Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>} title="@docyrus/dom-selector-client" description="DOM selector CLI client for programmatic element selection and inspection in web pages." href="https://www.npmjs.com/package/@docyrus/dom-selector-client" external />
+<Card icon={<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>} title="@kivacore/dom-selector-client" description="DOM selector CLI client for programmatic element selection and inspection in web pages." href="https://www.npmjs.com/package/@kivacore/dom-selector-client" external />
 </Cards>
 
 ---
@@ -2824,11 +2826,11 @@ Utilities [#utilities]
 
 URL: /docs/guide/troubleshooting
 
-Common issues and solutions when using Docyrus UI.
+Common issues and solutions when using Kiva UI.
 
 Verify your versions [#verify-your-versions]
 
-Make sure your environment meets or exceeds these minimum versions to ensure Docyrus UI components work correctly.
+Make sure your environment meets or exceeds these minimum versions to ensure Kiva UI components work correctly.
 
 | Dependency   | Minimum Version |
 | ------------ | --------------- |
@@ -2840,7 +2842,7 @@ Make sure your environment meets or exceeds these minimum versions to ensure Doc
 
 Registry not found [#registry-not-found]
 
-If you see a "registry not found" error when installing components, make sure you've added the Docyrus registry to your `components.json` file. The registry URL should point to `https://ui.docy.app/r`. Without this entry, neither the shadcn CLI nor the Docyrus CLI will know where to fetch components from.
+If you see a "registry not found" error when installing components, make sure you've added the KIVA registry to your `components.json` file. The registry URL should point to `https://ui.docy.app/r`. Without this entry, neither the shadcn CLI nor the KIVA CLI will know where to fetch components from.
 
 Components not resolving after installation [#components-not-resolving-after-installation]
 
@@ -2848,15 +2850,15 @@ After installing a component, your imports should point to the local file path w
 
 Tailwind CSS v4 classes not applying [#tailwind-css-v4-classes-not-applying]
 
-Tailwind CSS v4 uses a CSS-based configuration system. If component styles aren't applying, make sure your CSS entry file includes a `@source` directive that covers the directory where Docyrus UI components are installed. Without this, Tailwind's compiler won't scan those files for utility classes.
+Tailwind CSS v4 uses a CSS-based configuration system. If component styles aren't applying, make sure your CSS entry file includes a `@source` directive that covers the directory where Kiva UI components are installed. Without this, Tailwind's compiler won't scan those files for utility classes.
 
 Dark mode not working [#dark-mode-not-working]
 
-Docyrus UI components use CSS custom properties (CSS variables) for theming. Dark mode relies on these variables being defined in your global stylesheet. If dark mode isn't working, verify that your theme variables are set up correctly for both light and dark color schemes.
+Kiva UI components use CSS custom properties (CSS variables) for theming. Dark mode relies on these variables being defined in your global stylesheet. If dark mode isn't working, verify that your theme variables are set up correctly for both light and dark color schemes.
 
 Motion library version conflicts [#motion-library-version-conflicts]
 
-Some Docyrus UI components use the Motion library for animations. If you see runtime errors related to motion or framer-motion, make sure you're using a compatible version. Docyrus UI targets Motion v12 and above.
+Some Kiva UI components use the Motion library for animations. If you see runtime errors related to motion or framer-motion, make sure you're using a compatible version. Kiva UI targets Motion v12 and above.
 
 Still having issues? [#still-having-issues]
 
@@ -2870,7 +2872,7 @@ URL: /docs/hooks
 
 Reusable React hooks for common patterns.
 
-Browse all available Docyrus UI hooks.
+Browse all available Kiva UI hooks.
 
 Available Hooks [#available-hooks]
 
@@ -2882,7 +2884,7 @@ No public hooks yet.
 
 URL: /docs/icons/gallery
 
-Browse all available Docyrus icons from Font Awesome and Huge Icons.
+Browse all available KIVA icons from Font Awesome and Huge Icons.
 
 <IconGallery />
 
@@ -2985,9 +2987,9 @@ Browse the full icon library in the [Gallery](/docs/icons/gallery).
 
 URL: /docs/utilities
 
-Helper functions and data utilities for Docyrus UI.
+Helper functions and data utilities for Kiva UI.
 
-Browse all available Docyrus UI utilities. Each utility is installed as source code into your project.
+Browse all available Kiva UI utilities. Each utility is installed as source code into your project.
 
 Available Utilities [#available-utilities]
 

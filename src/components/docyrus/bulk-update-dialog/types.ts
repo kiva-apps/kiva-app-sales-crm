@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* eslint-disable */
-import { type RestApiClient } from '@docyrus/api-client'
+import { type RestApiClient } from '@kivacore/api-client'
 
 export interface BulkUpdateRecord {
   /** Record id — required by the bulk-update endpoint. */

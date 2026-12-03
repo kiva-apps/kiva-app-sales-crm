@@ -6,7 +6,7 @@ import { type RowChange } from '@/components/docyrus/data-grid'
 
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { Pencil, Plus, Trash2, Upload, User } from 'lucide-react'
 
 import type { BaseContactEntity } from '@/collections/base-contact.collection'
@@ -73,7 +73,7 @@ const CONTACT_GRID_VISIBLE_FIELDS = new Set(
 const CONTACT_GRID_COLUMNS = Object.keys(CONTACT_GRID_COLUMN_OVERRIDES)
 
 export function Contacts() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   if (!client) return null
 
@@ -83,7 +83,7 @@ export function Contacts() {
 function ContactsPageInner({
   client
 }: {
-  client: NonNullable<ReturnType<typeof useDocyrusClient>>;
+  client: NonNullable<ReturnType<typeof useKivaClient>>;
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()

@@ -10,7 +10,7 @@ import {
 import { Link, useNavigate, useParams, useSearch } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { toast } from 'sonner'
 import {
   ArrowLeft,
@@ -211,7 +211,7 @@ function CustomerPicker({
 
 /**
  * Quote build / compose screen (create + edit). Left = customer picker, line
- * items (modal), document fields. Right = the Docyrus `HtmlTemplateEditor`.
+ * items (modal), document fields. Right = the KIVA `HtmlTemplateEditor`.
  * "Create"/"Update" persists the sales_order; mail (composer) activates once
  * the quote exists. Template picker uses seeded Studio template IDs; doc
  * fields and selected template id persist on the quote record.
@@ -233,7 +233,7 @@ export function QuoteBuild() {
    * match the TRY default currency; English UI gets en-US.
    */
   const documentLocale = uiLocale === 'en' ? 'en-US' : 'tr-TR'
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   /*
    * Quote templates are READ from the backend (Studio `tenant_html_template`
    * rows bound to `sales_order`) — the app embeds no template bodies and never

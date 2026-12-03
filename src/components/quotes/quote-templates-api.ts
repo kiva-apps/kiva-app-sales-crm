@@ -1,4 +1,4 @@
-import { type RestApiClient } from '@docyrus/api-client'
+import { type RestApiClient } from '@kivacore/api-client'
 
 /**
  * READ-ONLY access to the quote HTML templates registered in the backend

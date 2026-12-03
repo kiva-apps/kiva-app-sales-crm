@@ -50,7 +50,7 @@ const fallback: DateFormatContextValue = {
 }
 
 /**
- * Date formatting hook for Docyrus UI components.
+ * Date formatting hook for Kiva UI components.
  *
  * Reads formatters from `<DateFormatProvider>` when available.
  * Falls back to raw string display when no provider is present.
@@ -74,7 +74,7 @@ interface DateFormatProviderProps {
 }
 
 /**
- * Bridges any date formatting library into Docyrus UI components.
+ * Bridges any date formatting library into Kiva UI components.
  *
  * Wrap your app (or a subtree) to provide consistent date formatting:
  *

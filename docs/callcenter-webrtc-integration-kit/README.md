@@ -1,6 +1,6 @@
 # Callcenter WebRTC Mini Module Integration Kit
 
-Bu klasör, çalışan Callcenter WebRTC yapısını başka Docyrus-backed CRM, ticket/support paneli veya müşteri yönetimi projelerine **en az riskle** eklemek için hazırlanmış AI-agent entegrasyon kitidir.
+Bu klasör, çalışan Callcenter WebRTC yapısını başka KIVA-backed CRM, ticket/support paneli veya müşteri yönetimi projelerine **en az riskle** eklemek için hazırlanmış AI-agent entegrasyon kitidir.
 
 Hedef: Projeye tüm çağrı merkezi ürününü taşımadan şu minimum yetenekleri eklemek:
 

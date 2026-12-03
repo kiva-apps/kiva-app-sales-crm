@@ -1,6 +1,8 @@
-# @docyrus/api-client
+# @kivacore/api-client
 
 A modern, type-safe API client library for JavaScript/TypeScript applications with support for multiple backend types, streaming, error handling, and token management.
+
+> ⚙️ **Working with Kiva REST endpoints?** They return their payload inside a `{ success, data }` envelope (with optional `meta` for pagination). For convenience, register `envelopeUnwrapInterceptor` from [`@kivacore/app-utils`](https://github.com/Kivacore/kiva-devkit/tree/main/packages/app-utils) so `client.get(...)` returns bare payloads — required for generated TanStack DB collections, recommended for hand-written REST calls.
 
 ## Features
 
@@ -19,21 +21,21 @@ A modern, type-safe API client library for JavaScript/TypeScript applications wi
 ## Installation
 
 ```bash
-npm install @docyrus/api-client
+npm install @kivacore/api-client
 ```
 
 ```bash
-yarn add @docyrus/api-client
+yarn add @kivacore/api-client
 ```
 
 ```bash
-pnpm add @docyrus/api-client
+pnpm add @kivacore/api-client
 ```
 
 ## Quick Start
 
 ```typescript
-import { RestApiClient, MemoryTokenManager } from '@docyrus/api-client'
+import { RestApiClient, MemoryTokenManager } from '@kivacore/api-client'
 
 // Create a client instance
 const client = new RestApiClient({
@@ -63,7 +65,7 @@ console.log(response.data)
 Standard REST API client for traditional HTTP endpoints.
 
 ```typescript
-import { RestApiClient } from '@docyrus/api-client'
+import { RestApiClient } from '@kivacore/api-client'
 
 const client = new RestApiClient({
   baseURL: 'https://api.example.com',
@@ -92,7 +94,7 @@ await client.delete('/users/123')
 Optimized for edge function deployments (Vercel, Netlify, etc.).
 
 ```typescript
-import { EdgeFunctionClient } from '@docyrus/api-client'
+import { EdgeFunctionClient } from '@kivacore/api-client'
 
 const client = new EdgeFunctionClient({
   baseURL: 'https://edge.example.com',
@@ -116,7 +118,7 @@ for await (const chunk of client.streamFunction('generateContent', {
 Specialized client for Cloudflare Workers with dynamic function routing.
 
 ```typescript
-import { CloudflareWorkerClient } from '@docyrus/api-client'
+import { CloudflareWorkerClient } from '@kivacore/api-client'
 
 const client = new CloudflareWorkerClient({
   baseURL: 'https://{{function}}.example.workers.dev',
@@ -133,7 +135,7 @@ const response = await client.post('/myfunction/endpoint', data)
 Stores tokens in memory (default).
 
 ```typescript
-import { MemoryTokenManager } from '@docyrus/api-client'
+import { MemoryTokenManager } from '@kivacore/api-client'
 
 const tokenManager = new MemoryTokenManager()
 tokenManager.setToken('token')
@@ -145,7 +147,7 @@ const token = tokenManager.getToken()
 Persists tokens in browser storage.
 
 ```typescript
-import { StorageTokenManager } from '@docyrus/api-client'
+import { StorageTokenManager } from '@kivacore/api-client'
 
 // Use localStorage
 const localManager = new StorageTokenManager(localStorage, 'auth_token')
@@ -159,7 +161,7 @@ const sessionManager = new StorageTokenManager(sessionStorage, 'auth_token')
 For async token operations (e.g., secure storage, encrypted tokens).
 
 ```typescript
-import { AsyncTokenManager } from '@docyrus/api-client'
+import { AsyncTokenManager } from '@kivacore/api-client'
 
 const tokenManager = new AsyncTokenManager({
   async getToken() {
@@ -181,10 +183,10 @@ The library includes a complete OAuth2 client supporting all standard flows with
 ### OAuth2Client Setup
 
 ```typescript
-import { OAuth2Client, BrowserOAuth2TokenStorage } from '@docyrus/api-client'
+import { OAuth2Client, BrowserOAuth2TokenStorage } from '@kivacore/api-client'
 
 const oauth2 = new OAuth2Client({
-  baseURL: 'https://api.docyrus.com',
+  baseURL: 'https://api.kiva.app',
   clientId: 'your-client-id',
   clientSecret: 'your-client-secret', // Optional for public clients using PKCE
   redirectUri: 'http://localhost:3000/callback',
@@ -290,14 +292,14 @@ import {
   OAuth2Client,
   OAuth2TokenManagerAdapter,
   BrowserOAuth2TokenStorage,
-} from '@docyrus/api-client'
+} from '@kivacore/api-client'
 
 // Create shared token storage
 const tokenStorage = new BrowserOAuth2TokenStorage(localStorage)
 
 // Create OAuth2 client
 const oauth2 = new OAuth2Client({
-  baseURL: 'https://api.docyrus.com',
+  baseURL: 'https://api.kiva.app',
   clientId: 'your-client-id',
   tokenStorage,
 })
@@ -314,7 +316,7 @@ const tokenManager = new OAuth2TokenManagerAdapter(
 
 // Create REST client with OAuth2 token management
 const apiClient = new RestApiClient({
-  baseURL: 'https://api.docyrus.com',
+  baseURL: 'https://api.kiva.app',
   tokenManager,
 })
 
@@ -336,7 +338,7 @@ import {
   generateCodeChallenge,
   generateState,
   generateNonce,
-} from '@docyrus/api-client'
+} from '@kivacore/api-client'
 
 // Generate complete PKCE challenge
 const pkce = await generatePKCEChallenge()
@@ -361,7 +363,7 @@ import {
   AccessDeniedError,
   AuthorizationPendingError,
   ExpiredTokenError,
-} from '@docyrus/api-client'
+} from '@kivacore/api-client'
 
 try {
   await oauth2.refreshAccessToken()
@@ -391,15 +393,15 @@ Create a `.env` file based on `.env.example`:
 
 ```bash
 # Required
-DOCYRUS_CLIENT_ID=your-client-id
-DOCYRUS_REDIRECT_URI=http://localhost:3000/callback
+KIVA_CLIENT_ID=your-client-id
+KIVA_REDIRECT_URI=http://localhost:3000/callback
 
 # Optional (for confidential clients)
-DOCYRUS_CLIENT_SECRET=your-client-secret
+KIVA_CLIENT_SECRET=your-client-secret
 
 # Optional
-DOCYRUS_API_URL=https://api.docyrus.com
-DOCYRUS_DEFAULT_SCOPES=openid offline_access
+KIVA_API_URL=https://api.kiva.app
+KIVA_DEFAULT_SCOPES=openid offline_access
 ```
 
 ## Interceptors
@@ -408,7 +410,7 @@ Transform requests and handle responses globally.
 
 ```typescript
 // Request interceptor
-client.use({
+client.addInterceptor({
   async request(config) {
     // Add timestamp to all requests
     config.headers = {
@@ -420,7 +422,7 @@ client.use({
 })
 
 // Response interceptor
-client.use({
+client.addInterceptor({
   async response(response, request) {
     console.log(
       `API call to ${request.url} took ${Date.now() - request.timestamp}ms`,
@@ -430,7 +432,7 @@ client.use({
 })
 
 // Error interceptor
-client.use({
+client.addInterceptor({
   async error(error, request, response) {
     if (error.status === 401) {
       // Handle authentication errors
@@ -441,6 +443,10 @@ client.use({
   },
 })
 ```
+
+### Kiva envelope unwrapping
+
+Kiva REST endpoints return payloads inside a `{ success, data }` envelope (optionally with `meta`/`error`/`message`). The unwrap helper lives in [`@kivacore/app-utils`](https://github.com/Kivacore/kiva-devkit/tree/main/packages/app-utils) — `api-client` itself stays envelope-agnostic. See [`@kivacore/app-utils` → Envelope handling](https://github.com/Kivacore/kiva-devkit/tree/main/packages/app-utils#envelope-handling) for both the global interceptor (`envelopeUnwrapInterceptor`) and the per-call helper (`unwrapEnvelope`).
 
 ## Streaming
 
@@ -493,7 +499,7 @@ import {
   InvalidGrantError,
   InvalidClientError,
   AccessDeniedError,
-} from '@docyrus/api-client'
+} from '@kivacore/api-client'
 
 try {
   const data = await client.get('/protected-resource')
@@ -525,7 +531,7 @@ try {
 ### Retry Logic
 
 ```typescript
-import { withRetry } from '@docyrus/api-client'
+import { withRetry } from '@kivacore/api-client'
 
 const response = await withRetry(() => client.get('/flaky-endpoint'), {
   retries: 3,
@@ -588,12 +594,12 @@ const results = await client.runCustomQuery(customQueryId, options)
 
 This uses:
 
-- `PUT reports/runCustomQuery/:customQueryId` (body = `options`)
+- `PUT reports/custom-queries/:customQueryId/run` (body = `options`)
 
 ### Filter Queries
 
 ```typescript
-import { prepareFilterQueryForApi } from '@docyrus/api-client'
+import { prepareFilterQueryForApi } from '@kivacore/api-client'
 
 const filter = {
   operator: 'and',
@@ -649,7 +655,7 @@ import {
   isStream,
   createAbortSignal,
   jsonToQueryString,
-} from '@docyrus/api-client'
+} from '@kivacore/api-client'
 
 // Build URL with query parameters
 const url = buildUrl('/api/users', { page: 1, limit: 10 })
@@ -699,24 +705,80 @@ const newUser = await client.post<User>('/users', {
 } as Omit<User, 'id'>)
 ```
 
-## Browser Support
+## React Native Support
+
+The package provides a dedicated `./react-native` entrypoint for Expo/React Native apps.
+
+### Installation
+
+```bash
+pnpm add @kivacore/api-client expo-crypto
+```
+
+### Usage
+
+```typescript
+import {
+  RestApiClient,
+  ReactNativeCryptoProvider,
+  createTokenStorage,
+} from '@kivacore/api-client/react-native'
+import * as ExpoCrypto from 'expo-crypto'
+import * as SecureStore from 'expo-secure-store'
+
+// Create a crypto provider for PKCE
+const cryptoProvider = new ReactNativeCryptoProvider(ExpoCrypto)
+
+// Create token storage with any storage backend
+const tokenStorage = createTokenStorage({
+  getItem: (key) => SecureStore.getItemAsync(key),
+  setItem: (key, value) => SecureStore.setItemAsync(key, value),
+  removeItem: (key) => SecureStore.deleteItemAsync(key),
+})
+
+// Use with OAuth2Client
+const oauth2 = new OAuth2Client({
+  baseURL: 'https://api.kiva.app',
+  clientId: 'your-client-id',
+  redirectUri: 'myapp://auth/callback',
+  usePKCE: true,
+  tokenStorage,
+  cryptoProvider,
+})
+```
+
+### What's Different
+
+- `ReactNativeCryptoProvider` — Replaces `btoa`/`atob`/`crypto.subtle` with `expo-crypto` and pure-JS base64
+- `createTokenStorage(adapter)` — Factory to create `OAuth2TokenStorage` from any key-value storage (`AsyncStorage`, `SecureStore`, `MMKV`, etc.)
+- `StorageTokenManager` and `BrowserOAuth2TokenStorage` are **not** re-exported (they depend on `localStorage`)
+- Use `downloadHandler` in `ApiClientConfig` for file downloads (DOM-based download is not available)
+
+## Platform Support
 
 - Chrome/Edge: Latest 2 versions
 - Firefox: Latest 2 versions
 - Safari: Latest 2 versions
 - Node.js: 18+
+- React Native: Expo SDK 51+ (with `expo-crypto`)
 
 ## Contributing
 
 Contributions are welcome! Please read our contributing guidelines before submitting PRs.
 
+## Migrating from the Docyrus names
+
+Earlier versions used Docyrus in storage keys.
+
+`BrowserOAuth2TokenStorage` and `createTokenStorage` (React Native) now store tokens under the `kiva_oauth2` prefix instead of `docyrus_oauth2`. With the default prefix, values saved under the old prefix move to the new one the first time they are read, so users stay signed in. The query guide is now `kiva-api-query-guide.md`, and `html2pdf` posts to `https://html2pdf.cf.kiva.app/` (it used `html2pdf.cf.docyrus.app`).
+
 ## License
 
-MIT © Docyrus
+MIT © Kiva
 
 ## Support
 
-For issues and feature requests, please [open an issue](https://github.com/docyrus/docyrus-ai-toolkit/issues) on GitHub.
+For issues and feature requests, please [open an issue](https://github.com/Kivacore/kiva-devkit/issues) on GitHub.
 
 ## Development
 

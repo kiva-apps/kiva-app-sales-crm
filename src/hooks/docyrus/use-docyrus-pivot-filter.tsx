@@ -1,4 +1,4 @@
-import type { RestApiClient } from '@docyrus/api-client'
+import type { RestApiClient } from '@kivacore/api-client'
 import type { RuleGroupType } from 'react-querybuilder'
 
 export type PivotFilterRule = {

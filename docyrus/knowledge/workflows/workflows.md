@@ -25,6 +25,6 @@ When changing convert-time behavior, work top-down from the datasource through t
 
 - Datasource edits go through `docyrus studio` CLI; only CUSTOM fields are deletable, APP/SYSTEM ones must be detached at the manifest level first.
 - Code sync: `src/schemas/lead-schema.ts`, `src/hooks/use-leads.ts` column lists, `src/routes/leads.tsx` `titleColumn` and column string, then `lead-convert-dialog.tsx`, `lead-form-dialog.tsx`, and any list/detail/kanban readers.
-- Build with `pnpm build` (lint may fail with a missing `@docyrus/rules` package — pre-existing local issue).
+- Build with `pnpm build` (lint may fail with a missing `@kivacore/rules` package — pre-existing local issue).
 - Smoke-test through a real lead and inspect the created org/contact/deal via `docyrus ds list` to confirm relations and provenance.
 - Confirm CLI auth before bulk operations — sessions expire and a partial flow can leave the schema half-updated.

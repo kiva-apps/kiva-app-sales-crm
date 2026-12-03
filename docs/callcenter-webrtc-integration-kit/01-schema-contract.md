@@ -1,6 +1,6 @@
 # Schema Contract
 
-Bu sözleşme, Callcenter WebRTC mini modülünün hedef projede çalışması için gereken minimum Docyrus datasource/field yapısını tanımlar.
+Bu sözleşme, Callcenter WebRTC mini modülünün hedef projede çalışması için gereken minimum KIVA datasource/field yapısını tanımlar.
 
 ## 1. Zorunlu datasource: müşteri kimliği
 
@@ -108,7 +108,7 @@ Agent’ın WebRTC kullanabilmesi için gereken telefon profili.
 | Field slug                | Tip        | Kullanım                                        |
 | ------------------------- | ---------- | ----------------------------------------------- |
 | `id`                      | identity   | profil ID                                       |
-| `user`                    | userSelect | Docyrus kullanıcısı                             |
+| `user`                    | userSelect | KIVA kullanıcısı                                |
 | `enabled`                 | boolean    | profil aktif mi                                 |
 | `extension`               | text       | dahili                                          |
 | `pbx_user_id`             | text       | SIP username; yoksa extension fallback olabilir |

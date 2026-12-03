@@ -6,7 +6,7 @@ import { type RowChange } from '@/components/docyrus/data-grid'
 
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { toast } from 'sonner'
 import {
   CheckCircle2,
@@ -117,7 +117,7 @@ const LEAD_GRID_LIST_COLUMNS = [
 ].join(', ')
 
 export function Leads() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   if (!client) return null
 
@@ -127,7 +127,7 @@ export function Leads() {
 function LeadsPageInner({
   client
 }: {
-  client: NonNullable<ReturnType<typeof useDocyrusClient>>;
+  client: NonNullable<ReturnType<typeof useKivaClient>>;
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()

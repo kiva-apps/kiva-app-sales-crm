@@ -11,11 +11,11 @@ import {
 } from '@/components/leads/field-mapping-row'
 
 import { useNavigate } from '@tanstack/react-router'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { useTranslation } from 'react-i18next'
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
 
-import { createDataSourceClient } from '@docyrus/app-utils'
+import { createDataSourceClient } from '@kivacore/app-utils'
 
 import { Button } from '@/components/animate-ui/components/buttons/button'
 import { AwesomeDialog } from '@/components/docyrus/awesome-dialog/awesome-dialog'
@@ -135,7 +135,7 @@ export function LeadConvertDialog({
   lead
 }: LeadConvertDialogProps) {
   const { t } = useTranslation()
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   const navigate = useNavigate()
   const MODE_LABELS = useModeLabels(key => t(key))
   const TARGET_LABEL = useTargetLabels(key => t(key))

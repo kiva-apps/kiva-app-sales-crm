@@ -340,7 +340,7 @@ const RELATION_LIKE_TYPES = new Set<IFieldType>(['field-relation', 'field-relate
 
 /**
  * Loose field shape accepted by `buildTanstackColumnDef` and friends.
- * Compatible with both `IField` (Docyrus UI) and `DataSourceField` (`@docyrus/app-utils`)
+ * Compatible with both `IField` (Docyrus UI) and `DataSourceField` (`@kivacore/app-utils`)
  * — the shared minimum is `slug`, `name`, `type`, with optional `enums`/`options` for
  * select-like cells.
  */
@@ -755,7 +755,7 @@ function FieldGroupValue({
 }
 
 export interface BuildTanstackColumnDefOptions {
-  /** Field metadata. Accepts both `IField` and `@docyrus/app-utils`'s `DataSourceField`. */
+  /** Field metadata. Accepts both `IField` and `@kivacore/app-utils`'s `DataSourceField`. */
   field: DocyrusFieldLike;
   /** App slug — wired into `enum` cell meta for dynamic option loading. */
   appSlug?: string;

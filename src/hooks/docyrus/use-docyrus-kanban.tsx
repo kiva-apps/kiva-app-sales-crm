@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from 'react'
 
-import { type DataSourceField } from '@docyrus/app-utils'
+import { type DataSourceField } from '@kivacore/app-utils'
 import { type UniqueIdentifier } from '@dnd-kit/core'
 import {
   keepPreviousData,

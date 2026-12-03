@@ -14,7 +14,7 @@ import { type ColumnDef } from '@/components/docyrus/data-grid'
 /**
  * Minimal client contract used by the DSQL editor. `put` runs queries; the
  * optional `get` is only needed for schema-driven autocomplete. Satisfied by
- * `@docyrus/signin`'s `RestApiClient`.
+ * `@kivacore/signin`'s `RestApiClient`.
  */
 export interface DsqlEditorClient {
   put: <T = unknown>(url: string, body?: unknown) => Promise<T>

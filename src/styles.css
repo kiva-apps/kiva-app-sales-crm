@@ -620,7 +620,7 @@
   --shadow-2xl: 0 1px 4px 0px hsl(0 100% 0.2% / 1);
 }
 
-/* Docyrus Default Theme - Light */
+/* Default Theme - Light (id "docyrus-default" kept: stored in user prefs) */
 [data-theme='docyrus-default'] {
   --background: oklch(1 0 0);
   --foreground: oklch(0.1288 0.0406 264.6952);
@@ -680,7 +680,7 @@
   --spacing: 0.25rem;
 }
 
-/* Docyrus Default Theme - Dark */
+/* Default Theme - Dark (id "docyrus-default" kept: stored in user prefs) */
 [data-theme='docyrus-default'].dark {
   --background: oklch(0.1288 0.0406 264.6952);
   --foreground: oklch(0.9842 0.0034 247.8575);

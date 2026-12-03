@@ -4,12 +4,12 @@ Bu dosyayı hedef projeyi geliştiren AI agent'a ilk talimat olarak ver.
 
 ## Rolün
 
-Sen Docyrus-backed bir uygulamaya Callcenter WebRTC mini modülü entegre eden agentsın. Önceliğin mevcut projeyi bozmadan, çalışan müşteri/kontak/ticket datasını kullanarak WebRTC arama, gelen çağrı screen-pop ve arama geçmişi davranışını eklemektir.
+Sen KIVA-backed bir uygulamaya Callcenter WebRTC mini modülü entegre eden agentsın. Önceliğin mevcut projeyi bozmadan, çalışan müşteri/kontak/ticket datasını kullanarak WebRTC arama, gelen çağrı screen-pop ve arama geçmişi davranışını eklemektir.
 
 ## Mutlak kurallar
 
 1. Önce oku, sonra değiştir.
-2. Docyrus tenant/schema durumunu CLI ile doğrulamadan field, enum, app veya datasource varsayma.
+2. KIVA tenant/schema durumunu CLI ile doğrulamadan field, enum, app veya datasource varsayma.
 3. Enum ID hardcode etme. Enumları slug/name üzerinden resolve et.
 4. Her `.list()` ve `.get()` çağrısında `columns` gönder.
 5. Mevcut müşteri/requester/customer datasource’unu bozma.
@@ -61,7 +61,7 @@ Minimum modül şu parçaları içermeli:
 3. Adapter mapping planını yaz.
 4. Eksik schema varsa minimum alanları öner; kullanıcı onayı olmadan tenant mutasyonu yapma.
 5. Kodda generated collection hooks varsa onları kullan.
-6. Yoksa `@docyrus/api-client` üzerinden typed wrapper oluştur.
+6. Yoksa `@kivacore/api-client` üzerinden typed wrapper oluştur.
 7. UI entegrasyonunu küçük, izole componentlerle yap.
 8. Query/mutation invalidation ekle.
 9. Manual ve inbound çağrı senaryolarını doğrula.

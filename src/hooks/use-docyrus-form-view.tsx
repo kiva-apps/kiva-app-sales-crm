@@ -10,7 +10,7 @@ import {
   useState
 } from 'react'
 
-import { type RestApiClient } from '@docyrus/api-client'
+import { type RestApiClient } from '@kivacore/api-client'
 
 import type {
   DocyrusFormFieldProps,
@@ -23,7 +23,7 @@ import {
   createDataSourceClient,
   type DataSource,
   type DataSourceField
-} from '@docyrus/app-utils'
+} from '@kivacore/app-utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 
 import {

@@ -5,7 +5,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { type RowChange } from '@/components/docyrus/data-grid'
 
 import { useTranslation } from 'react-i18next'
-import { useDocyrusClient } from '@docyrus/signin'
+import { useKivaClient } from '@kivacore/signin'
 import { Package, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 
 import type { BaseCrmProductEntity } from '@/collections/base_crm-product.collection'
@@ -91,7 +91,7 @@ const PRODUCT_GRID_SYSTEM_VIEWS = createSystemViews('base-crm-product', [
 ])
 
 export function Products() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   if (!client) return null
 
@@ -101,7 +101,7 @@ export function Products() {
 function ProductsPageInner({
   client
 }: {
-  client: NonNullable<ReturnType<typeof useDocyrusClient>>;
+  client: NonNullable<ReturnType<typeof useKivaClient>>;
 }) {
   const { t } = useTranslation()
   const collection = useBaseCrmProductCollection()

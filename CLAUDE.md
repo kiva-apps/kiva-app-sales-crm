@@ -14,13 +14,13 @@ This is a React Single Page Application starter template built with modern tooli
 - **Data Fetching**: TanStack Query, TanStack DB
 - **Styling**: Tailwind CSS v4 with @tailwindcss/vite
 - **UI Components**:
-  - **Docyrus UI** (19 components) - Production-ready components with Data Grid, Form Fields (47 types), Value Renderers (44 types), Query Builder, and more
+  - **Kiva UI** (19 components) - Production-ready components with Data Grid, Form Fields (47 types), Value Renderers (44 types), Query Builder, and more
   - **Animate UI** (21 components) - Fully animated components with smooth transitions and motion effects
   - **Shadcn/ui** (43 components) - Foundation components built on Radix UI
   - **DiceUI** (42 components) - Extended component collection
   - **ReUI** (2 components) - Additional specialized components
 - **State Management**: Ready for TanStack Store integration
-- **Authentication**: @docyrus/app-auth-ui (OAuth2 PKCE + iframe postMessage)
+- **Authentication**: @kivacore/signin (OAuth2 PKCE + iframe postMessage)
 - **Testing**: Vitest with React Testing Library
 - **Linting**: ESLint with TanStack config
 - **Formatting**: Prettier
@@ -34,7 +34,7 @@ src/
 │   └── ui/           # UI primitives (button, input, etc.)
 ├── integrations/     # Integration-specific code (TanStack Query setup)
 ├── lib/              # Utility functions and core services
-│   ├── api.ts        # API client configuration (setter pattern for @docyrus/app-auth-ui client)
+│   ├── api.ts        # API client configuration (setter pattern for @kivacore/signin client)
 │   └── utils.ts      # General utilities
 ├── App.tsx           # Main app component
 ├── main.tsx          # Application entry point with routing setup
@@ -56,11 +56,11 @@ pnpm check        # Run both Prettier and ESLint with auto-fix
 
 ## Authentication
 
-The project uses `@docyrus/app-auth-ui` for authentication. This library provides:
+The project uses `@kivacore/signin` for authentication. This library provides:
 
 - **Auto Environment Detection**: Standalone apps use OAuth2 PKCE via redirect, iframe-embedded apps receive tokens via `postMessage`
 - **Token Auto-Refresh**: Proactive token refresh before expiry in both modes
-- **React Hooks**: `useDocyrusAuth()` and `useDocyrusClient()` for easy integration
+- **React Hooks**: `useKivaAuth()` and `useKivaClient()` for easy integration
 - **SignInButton**: Customizable sign-in button component
 
 ### Environment Variables
@@ -68,7 +68,7 @@ The project uses `@docyrus/app-auth-ui` for authentication. This library provide
 Configure these in your `.env` file:
 
 ```bash
-VITE_API_BASE_URL=https://localhost:3366        # Docyrus API base URL
+VITE_API_BASE_URL=https://localhost:3366        # KIVA API base URL
 VITE_OAUTH2_CLIENT_ID=your-client-id            # OAuth2 client ID
 VITE_OAUTH2_REDIRECT_PATH=/auth/callback        # Callback path appended to the current origin
 VITE_OAUTH2_SCOPES=openid profile offline_access Users.Read DS.ReadWrite.All
@@ -77,11 +77,11 @@ VITE_OAUTH2_SCOPES=openid profile offline_access Users.Read DS.ReadWrite.All
 ### Using Authentication
 
 ```typescript
-import { useDocyrusAuth, useDocyrusClient, SignInButton } from '@docyrus/app-auth-ui'
+import { useKivaAuth, useKivaClient, SignInButton } from '@kivacore/signin'
 
 function MyComponent() {
-  const { status, signOut } = useDocyrusAuth()
-  const client = useDocyrusClient()
+  const { status, signOut } = useKivaAuth()
+  const client = useKivaClient()
 
   if (status === 'loading') return <div>Loading...</div>
   if (status === 'unauthenticated') return <SignInButton />
@@ -92,7 +92,7 @@ function MyComponent() {
 
 ### Auth Hooks API
 
-**useDocyrusAuth()** returns:
+**useKivaAuth()** returns:
 
 - `status: 'loading' | 'authenticated' | 'unauthenticated'` - Auth state
 - `mode: 'standalone' | 'iframe'` - Detected auth mode
@@ -102,20 +102,20 @@ function MyComponent() {
 - `signOut: () => void` - Logs out and clears tokens
 - `error: Error | null` - Any auth error
 
-**useDocyrusClient()** returns:
+**useKivaClient()** returns:
 
 - `RestApiClient | null` - Shorthand for the API client
 
 ### API Client Pattern
 
-The `DocyrusAuthProvider` manages the `RestApiClient` internally. For non-React modules (e.g., collections), `src/lib/api.ts` exposes a `setApiClient()` / `getApiClient()` pattern. The App component syncs the library's client to the module-level instance on mount.
+The `KivaAuthProvider` manages the `RestApiClient` internally. For non-React modules (e.g., collections), `src/lib/api.ts` exposes a `setApiClient()` / `getApiClient()` pattern. The App component syncs the library's client to the module-level instance on mount.
 
 ### Key Files
 
-- `src/main.tsx` - DocyrusAuthProvider setup with env var configuration
-- `src/App.tsx` - Uses useDocyrusAuth/useDocyrusClient, syncs API client
+- `src/main.tsx` - KivaAuthProvider setup with env var configuration
+- `src/App.tsx` - Uses useKivaAuth/useKivaClient, syncs API client
 - `src/lib/api.ts` - Module-level API client with setter pattern and interceptors
-- `docs/@docyrus/app-auth-ui.md` - Full library documentation
+- `docs/@kivacore/signin.md` - Full library documentation
 
 ## Key Conventions
 
@@ -126,7 +126,7 @@ The `DocyrusAuthProvider` manages the `RestApiClient` internally. For non-React 
 - Add new routes to the `routeTree` in main.tsx
 - Current routes:
   - `/` - Main app (protected, shows login if not authenticated)
-  - `/auth/callback` - Handled automatically by DocyrusAuthProvider
+  - `/auth/callback` - Handled automatically by KivaAuthProvider
 
 ### 2. **Component Organization & UI Libraries**
 
@@ -134,7 +134,7 @@ The `DocyrusAuthProvider` manages the `RestApiClient` internally. For non-React 
 
 **ALWAYS check `docs/preferred-components.md` before developing any UI component.** The project has 127+ pre-built components across 5 libraries:
 
-1. **Docyrus UI** (19 components) - **PREFERRED for data-heavy features**
+1. **Kiva UI** (19 components) - **PREFERRED for data-heavy features**
    - Data Grid - Virtualized spreadsheet with sorting, filtering, grouping, cell selection
    - Form Fields - 47 field types with TanStack Form integration
    - Value Renderers - 44 renderer types for read-only data display
@@ -149,7 +149,7 @@ The `DocyrusAuthProvider` manages the `RestApiClient` internally. For non-React 
    - **Use for**: Modals, navigation, interactive elements requiring smooth animations
 
 3. **Shadcn/ui** (43 components) - Foundation components
-   - Use when Docyrus UI or Animate UI don't have the needed component
+   - Use when Kiva UI or Animate UI don't have the needed component
    - Breadcrumb, Command, Card, Badge, Separator, Skeleton, etc.
 
 4. **DiceUI** (42 components) - Extended components
@@ -159,15 +159,18 @@ The `DocyrusAuthProvider` manages the `RestApiClient` internally. For non-React 
 5. **ReUI** (2 components) - Specialized components
    - File Upload variations, Sortable lists
 
+#### Kiva UI migration status (read before touching components)
+
+The npm packages are on `@kivacore/*` (`@kivacore/signin`, `@kivacore/api-client`, ...). The Kiva UI components themselves have **not** been re-synced yet: they still live in `src/components/docyrus/`, `src/hooks/docyrus/` and `src/lib/docyrus/`, and those copies (plus several files in `src/components/ui/`) carry local patches made for this CRM.
+
+- Import them from the existing `@/components/docyrus/...` paths. Their exported names (`DocyrusIcon`, `useDocyrusDataGrid`, ...) stay as they are until the component migration.
+- Do **not** run `npx @kivacore/ui-cli add/update` or `shadcn add @docyrus/...` with overwrite: it would drop the local patches. The component migration (Step 2, 3 and 5 of the Kiva migration guide) is a separate piece of work.
+
 #### Component Installation
 
-All components use the shadcn CLI:
+All components use the shadcn CLI (Kiva UI: see the migration status above):
 
 ```bash
-# Docyrus UI components
-pnpm dlx shadcn@latest add @docyrus/ui-data-grid
-pnpm dlx shadcn@latest add @docyrus/ui-form-fields
-
 # Animate UI components (preferred for animations)
 pnpm dlx shadcn@latest add @animate-ui/dialog
 pnpm dlx shadcn@latest add @animate-ui/sidebar
@@ -204,7 +207,7 @@ pnpm dlx shadcn@latest add card
 - TanStack Query is set up for server state management
 - Query client is configured in `src/integrations/tanstack-query/`
 - For local state, the project is ready for TanStack Store integration
-- Auth state is managed via `DocyrusAuthProvider` from `@docyrus/app-auth-ui`
+- Auth state is managed via `KivaAuthProvider` from `@kivacore/signin`
 
 ### 5. **Data Management**
 
@@ -212,11 +215,11 @@ pnpm dlx shadcn@latest add card
 - Available Entity Types and TanStack DB collections are generated in `./src/collections/`
 - When using collection's list and get methods always send columns parameter to select only the columns you need. If you do not send columns parameter, only id column will be returned.
 - Use `UsersCollection.getMyInfo()` for profile information of the logged-in user
-- Use `@docyrus/api-client` for API calls which is configured and exported in src/lib/api.ts
+- Use `@kivacore/api-client` for API calls which is configured and exported in src/lib/api.ts
 
 #### Data Source Query API Capabilities
 
-The Docyrus data source get-items endpoint (and each generated collection's `.list()` method) accepts a powerful query payload (`ZodSelectQueryPayload`) that supports:
+The KIVA data source get-items endpoint (and each generated collection's `.list()` method) accepts a powerful query payload (`ZodSelectQueryPayload`) that supports:
 
 - **Column selection** with relation expansion `field(subfield)`, aliasing `alias:field`, spread `...field()`, and functions `field@upper`
 - **Filtering** with nested AND/OR groups, 50+ operators (comparison, text search, date shortcuts like `today`/`this_month`/`last_7_days`, user-related like `active_user`, dynamic `in_next_x_days`, collection operators like `in`/`contains any`, null/empty checks)
@@ -244,7 +247,7 @@ The Docyrus data source get-items endpoint (and each generated collection's `.li
 - Tests use Vitest with jsdom environment
 - Test files should use `.test.tsx` or `.test.ts` extension
 - React Testing Library is available for component testing
-- Wrap components that use `useDocyrusAuth()` with `<DocyrusAuthProvider>` in tests
+- Wrap components that use `useKivaAuth()` with `<KivaAuthProvider>` in tests
 
 ### 8. **Code Quality**
 
@@ -255,13 +258,13 @@ The Docyrus data source get-items endpoint (and each generated collection's `.li
 
 ## Important Notes
 
-1. **Authentication**: The app requires OAuth2 authentication. Users must sign in with Docyrus to access protected features.
+1. **Authentication**: The app requires OAuth2 authentication. Users must sign in with KIVA to access protected features.
 
 2. **UI Components - Component Library Priority**:
    - **ALWAYS check `docs/preferred-components.md` first** - Contains 127+ components across 5 libraries
-   - **Docyrus UI (19 components)** - Use for data grids, forms (47 field types), value renderers (44 types), query builders
+   - **Kiva UI (19 components)** - Use for data grids, forms (47 field types), value renderers (44 types), query builders
    - **Animate UI (21 components)** - Preferred for dialogs, sheets, popovers, tabs, sidebars (animated versions)
-   - **Shadcn/ui (43 components)** - Foundation components when Docyrus UI or Animate UI don't have it
+   - **Shadcn/ui (43 components)** - Foundation components when Kiva UI or Animate UI don't have it
    - **DiceUI (42 components)** - Extended components like Combobox, Kanban, File Upload
    - **ReUI (2 components)** - Specialized sortable and file upload components
    - Install via: `pnpm dlx shadcn@latest add [component-name]`
@@ -293,32 +296,32 @@ When adding new features:
 
 ## UI Component Libraries
 
-### Docyrus UI Components (IMPORTANT)
+### Kiva UI Components (IMPORTANT)
 
-The project includes specialized **Docyrus UI components** designed specifically for data-intensive applications. These components integrate seamlessly with the Docyrus API and TanStack ecosystem:
+The project includes specialized **Kiva UI components** designed specifically for data-intensive applications. These components integrate seamlessly with the KIVA API and TanStack ecosystem:
 
-#### Key Docyrus UI Components:
+#### Key Kiva UI Components:
 
-1. **Data Grid** (`@docyrus/ui-data-grid`)
+1. **Data Grid** (`src/components/docyrus/data-grid`)
    - Virtualized, editable spreadsheet-like grid
    - Features: sorting, filtering, grouping, cell selection, keyboard navigation
    - Perfect for displaying and editing large datasets
 
-2. **Form Fields** (`@docyrus/ui-form-fields`)
+2. **Form Fields** (`src/components/docyrus/form-fields`)
    - 47 field types with automatic dispatch via `DynamicFormField`
    - Powered by TanStack Form
    - Covers: text, number, date, select, file, relation fields, and more
 
-3. **Value Renderers** (`@docyrus/ui-value-renderers`)
+3. **Value Renderers** (`src/components/docyrus/value-renderers`)
    - 44 renderer types with automatic dispatch via `DynamicValue`
    - Read-only value display for table cells, detail views, kanban cards
    - Handles: dates, numbers, money, users, relations, status, enums, files, etc.
 
-4. **Query Builder** (`@docyrus/ui-query-builder`)
+4. **Query Builder** (`src/components/docyrus/query-builder`)
    - Visual query builder for constructing filters
-   - Works with Docyrus API query syntax
+   - Works with KIVA API query syntax
 
-5. **Data Table Filter** (`@docyrus/ui-data-table-filter`)
+5. **Data Table Filter** (`src/components/docyrus/data-table-filter`)
    - Composable filter bar for data tables
    - Supports text, number, date, option, and multi-option columns
 
@@ -331,7 +334,7 @@ The project includes specialized **Docyrus UI components** designed specifically
    - File Attachment Panel - File attachment management
    - Comments Panel - Comment threads
 
-**Documentation**: See `docs/components/docyrus-ui-components.md` for complete documentation of all Docyrus UI components.
+**Documentation**: See `docs/components/kiva-ui-components.md` for complete documentation of all Kiva UI components.
 
 ### Animate UI Components
 
@@ -348,7 +351,7 @@ The project includes specialized **Docyrus UI components** designed specifically
 
 **When building features, follow this priority:**
 
-1. **Check Docyrus UI first** - For forms, tables, data display, record management
+1. **Check Kiva UI first** - For forms, tables, data display, record management
 2. **Check Animate UI** - For modals, navigation, interactive elements needing animations
 3. **Check Shadcn/DiceUI** - For foundation UI primitives not covered above
 4. **Develop custom** - Only if no suitable component exists

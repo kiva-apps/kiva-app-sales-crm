@@ -7,7 +7,7 @@ import { useCallback } from 'react'
 import { type FileUIPart } from 'ai'
 
 /**
- * Minimal REST client surface this hook needs. Compatible with `@docyrus/api-client`'s
+ * Minimal REST client surface this hook needs. Compatible with `@kivacore/api-client`'s
  * `RestApiClient` (and any other client that exposes a typed `post`).
  */
 export interface DocyrusAgentAttachmentsClient {

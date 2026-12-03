@@ -4,8 +4,8 @@ import type { BaseEventEntity } from '@/collections/base-event.collection'
 
 import { useTranslation } from 'react-i18next'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useDocyrusClient } from '@docyrus/signin'
-import { createAppConfigClient } from '@docyrus/app-utils'
+import { useKivaClient } from '@kivacore/signin'
+import { createAppConfigClient } from '@kivacore/app-utils'
 import { toast } from 'sonner'
 
 import {
@@ -19,7 +19,7 @@ import {
 } from '@/lib/field-sales'
 
 export function useFieldSalesConfig() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   return useQuery({
     queryKey: ['field-sales', 'config'],
@@ -37,7 +37,7 @@ export function useFieldSalesConfig() {
 }
 
 export function useUpdateFieldSalesConfig() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
 

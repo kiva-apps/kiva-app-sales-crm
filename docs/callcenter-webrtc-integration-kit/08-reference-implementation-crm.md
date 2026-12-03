@@ -1,11 +1,11 @@
 # 08 — Referans Uygulama: Bir Sales CRM'e Gerçek Entegrasyon (As-Built)
 
 > **Bu dosya nedir?**
-> `00`–`07` dosyaları **sözleşme** (ne yapılmalı). Bu dosya o sözleşmelerin **gerçekleşmiş** halidir: bu kit kullanılarak çalışan bir Docyrus Sales CRM uygulamasına fiilen eklenen, shipped olmuş minimal WebRTC softphone modülünün as-built kaydı. Yani bir kural değil, **çalışan bir örnek** ve entegrasyonu yapan ajanın saha notlarıdır.
+> `00`–`07` dosyaları **sözleşme** (ne yapılmalı). Bu dosya o sözleşmelerin **gerçekleşmiş** halidir: bu kit kullanılarak çalışan bir KIVA Sales CRM uygulamasına fiilen eklenen, shipped olmuş minimal WebRTC softphone modülünün as-built kaydı. Yani bir kural değil, **çalışan bir örnek** ve entegrasyonu yapan ajanın saha notlarıdır.
 >
 > **Neden ayrı bir dosya?** README'nin "Referans alınan mevcut çalışma noktaları" bölümü, kitin türetildiği **ağır** call-center ürününe (`src/features/callcenter/...`) işaret eder. Bu dosya ise tam tersi yönü gösterir: o ağır üründen **minimal** bir modül nasıl çıkarıldı, hedef bir CRM'in içine hangi dosya yapısıyla, hangi UI/UX kararlarıyla ve hangi tuzaklara takılarak yerleştirildi. Kendi CRM'inize taşırken kopyalayacağınız gerçek iskelet budur.
 >
-> **Kaynak proje:** React 19 + Vite + TanStack (Router/Query) + Tailwind v4 tabanlı, `@docyrus/signin` ile auth olan bir Sales CRM. Backend `base_callcenter` + `base.contact` Docyrus datasource'ları. SIP sağlayıcı Verimor / bulutsantralim (JsSIP üzerinden WebRTC).
+> **Kaynak proje:** React 19 + Vite + TanStack (Router/Query) + Tailwind v4 tabanlı, `@kivacore/signin` ile auth olan bir Sales CRM. Backend `base_callcenter` + `base.contact` KIVA datasource'ları. SIP sağlayıcı Verimor / bulutsantralim (JsSIP üzerinden WebRTC).
 
 ---
 

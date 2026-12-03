@@ -21,7 +21,7 @@
   },
   "sidebar": {
     "appName": "Sales CRM",
-    "appDescription": "od Docyrus",
+    "appDescription": "od KIVA",
     "myProfile": "Moj profil",
     "changePassword": "Spremeni geslo",
     "theme": "Tema",
@@ -31,9 +31,9 @@
   "auth": {
     "loading": "Nalaganje...",
     "redirecting": "Preusmeritev...",
-    "signInWithDocyrus": "Prijava z Docyrus",
+    "signInWithKiva": "Prijava z KIVA",
     "appTitle": "React Web Application Example",
-    "appSubtitle": "Poganja Docyrus Platform",
+    "appSubtitle": "Poganja KivaCore",
     "signedOut": "Bili ste odjavljeni",
     "signedOutDescription": "Zaprete lahko ta zavihek ali",
     "signInAgain": "se ponovno prijavite",

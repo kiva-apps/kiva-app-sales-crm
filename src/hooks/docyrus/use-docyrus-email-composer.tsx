@@ -4,7 +4,7 @@
 /* eslint-disable */
 import { useCallback, useMemo, useState } from 'react'
 
-import { type RestApiClient } from '@docyrus/api-client'
+import { type RestApiClient } from '@kivacore/api-client'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import {

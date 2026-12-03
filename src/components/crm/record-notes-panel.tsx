@@ -667,7 +667,7 @@ export function RecordNotesPanel({
             <AlertDialogDescription>
               {t('notes.deleteDescription', {
                 defaultValue:
-                  'This note will be removed from this record. It is archived in Docyrus instead of being permanently deleted.'
+                  'This note will be removed from this record. It is archived in KIVA instead of being permanently deleted.'
               })}
             </AlertDialogDescription>
           </AlertDialogHeader>

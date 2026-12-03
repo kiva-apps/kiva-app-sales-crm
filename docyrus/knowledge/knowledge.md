@@ -30,8 +30,8 @@ This snapshot records the repo facts that seeded the starter knowledge files.
 - React
 - Vite
 - TanStack Router
-- @docyrus/api-client
-- @docyrus/signin
+- @kivacore/api-client
+- @kivacore/signin
 - Vitest
 - Build hints:
 - Vite config

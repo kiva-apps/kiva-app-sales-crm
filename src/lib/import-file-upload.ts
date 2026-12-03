@@ -1,7 +1,7 @@
 import { createStorageClient, isSupabaseConfigured } from './supabase'
 
 /*
- * Puts an import file where the Docyrus import API expects to find it.
+ * Puts an import file where the KIVA import API expects to find it.
  *
  * `GET …/import/details` downloads the file from tenant storage at
  * `tenant-{tenantNo}/tmp/import/{fileName}` and rebuilds that path from the
@@ -69,9 +69,9 @@ function decodeJwtPayload(token: string): Record<string, unknown> | null {
 /**
  * Whether this token can sign storage requests.
  *
- * Running inside the Docyrus shell the app is handed the shell's own session
+ * Running inside the KIVA shell the app is handed the shell's own session
  * token, which storage accepts. The standalone OAuth2 flow issues an API token
- * instead — it carries a `cid` client-id claim, only the Docyrus API knows how
+ * instead — it carries a `cid` client-id claim, only the KIVA API knows how
  * to exchange it, and storage rejects it. The API draws the same line when it
  * decides how to validate an incoming token.
  */

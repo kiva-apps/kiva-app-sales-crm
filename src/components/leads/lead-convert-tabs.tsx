@@ -7,7 +7,7 @@ import {
 
 import { useTranslation } from 'react-i18next'
 
-import { useDocyrusAuth } from '@docyrus/signin'
+import { useKivaAuth } from '@kivacore/signin'
 
 import { useMyTenants } from '@/hooks/use-my-tenants'
 import { AlertTriangle, ArrowRight, Plus } from 'lucide-react'
@@ -61,7 +61,7 @@ export type LeadConvertForm = {
   companyCity: string;
   companyIndustry: string;
   companySize: string;
-  /** Docyrus tenant this lead became; written to `organization.tenant`. */
+  /** KIVA tenant this lead became; written to `organization.tenant`. */
   companyTenant: string;
   contactName: string;
   contactEmail: string;
@@ -191,7 +191,7 @@ export function LeadConvertTabs(props: LeadConvertTabsProps) {
     removeExtraField
   } = props
   const { t } = useTranslation()
-  const { user } = useDocyrusAuth()
+  const { user } = useKivaAuth()
   const isKivaTenant = user?.tenant?.no === KIVA_TENANT_NO
   /*
    * The lead carries no tenant of its own, so this is picked by hand during

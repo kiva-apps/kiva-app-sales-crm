@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { Outlet } from '@tanstack/react-router'
 import { NuqsAdapter } from 'nuqs/adapters/tanstack-router'
-import { SignInButton, useDocyrusAuth, useDocyrusClient } from '@docyrus/signin'
+import { SignInButton, useKivaAuth, useKivaClient } from '@kivacore/signin'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from './components/animate-ui/components/buttons/button'
@@ -20,19 +20,19 @@ import { GlobalDialogBar } from './components/docyrus/awesome-dialog'
 import { DialerProvider } from './components/dialer/dialer-widget'
 import { WebphoneProvider } from './components/webphone/webphone-context'
 import { WebphoneWidget } from './components/webphone/webphone-widget'
-import { DocyrusDateFormatProvider } from './lib/docyrus-date-format-provider'
+import { KivaDateFormatProvider } from './lib/kiva-date-format-provider'
 import { UiTranslationProvider as LibUiTranslationProvider } from './lib/use-ui-translation'
 import { UiTranslationProvider as HooksUiTranslationProvider } from './hooks/docyrus/use-ui-translation'
 
 function App() {
-  const { status } = useDocyrusAuth()
-  const client = useDocyrusClient()
+  const { status } = useKivaAuth()
+  const client = useKivaClient()
   const { t } = useTranslation()
 
   /*
-   * Adapter so the Docyrus UI translation bridge (which expects a simple
+   * Adapter so the Kiva UI translation bridge (which expects a simple
    * `(key, fallback) => string` signature) can be backed by react-i18next's
-   * overloaded `TFunction`. Lets every Docyrus UI component follow the app
+   * overloaded `TFunction`. Lets every Kiva UI component follow the app
    * language instead of always falling back to its English default.
    */
   const translateForUi = (
@@ -116,7 +116,7 @@ function App() {
                       size="lg">
                       {btnStatus === 'loading'
                         ? t('auth.redirecting')
-                        : t('auth.signInWithDocyrus')}
+                        : t('auth.signInWithKiva')}
                     </Button>
                   )}
                 </SignInButton>
@@ -138,7 +138,7 @@ function App() {
     <NuqsAdapter>
       <LibUiTranslationProvider t={translateForUi}>
         <HooksUiTranslationProvider t={translateForUi}>
-          <DocyrusDateFormatProvider client={client}>
+          <KivaDateFormatProvider client={client}>
             <TooltipProvider>
               <WebphoneProvider>
                 <DialerProvider>
@@ -182,7 +182,7 @@ function App() {
               )}
               <GlobalDialogBar />
             </TooltipProvider>
-          </DocyrusDateFormatProvider>
+          </KivaDateFormatProvider>
         </HooksUiTranslationProvider>
       </LibUiTranslationProvider>
     </NuqsAdapter>

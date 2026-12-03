@@ -21,7 +21,7 @@
   },
   "sidebar": {
     "appName": "Sales CRM",
-    "appDescription": "door Docyrus",
+    "appDescription": "door KIVA",
     "myProfile": "Mijn profiel",
     "changePassword": "Wachtwoord wijzigen",
     "theme": "Thema",
@@ -31,9 +31,9 @@
   "auth": {
     "loading": "Laden...",
     "redirecting": "Doorverwijzen...",
-    "signInWithDocyrus": "Inloggen met Docyrus",
+    "signInWithKiva": "Inloggen met KIVA",
     "appTitle": "React Web Application Example",
-    "appSubtitle": "Mogelijk gemaakt door Docyrus Platform",
+    "appSubtitle": "Mogelijk gemaakt door KivaCore",
     "signedOut": "U bent uitgelogd",
     "signedOutDescription": "U kunt dit tabblad sluiten of",
     "signInAgain": "opnieuw inloggen",

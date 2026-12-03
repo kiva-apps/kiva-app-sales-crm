@@ -32,7 +32,7 @@ import {
 } from 'lucide-react'
 import { Link, useMatchRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { useDocyrusAuth } from '@docyrus/signin'
+import { useKivaAuth } from '@kivacore/signin'
 
 import {
   Sidebar,
@@ -224,7 +224,7 @@ function CollapsibleNavGroup({
 }
 
 export function AppSidebar() {
-  const { signOut } = useDocyrusAuth()
+  const { signOut } = useKivaAuth()
   const matchRoute = useMatchRoute()
   const { state } = useSidebar()
   const { t } = useTranslation()
@@ -478,14 +478,14 @@ export function AppSidebar() {
               className="cursor-default">
               <img
                 src="/logo.svg"
-                alt="Docyrus"
+                alt="KIVA"
                 className="h-8 w-8 shrink-0 rounded-lg object-contain" />
               <span className="flex items-baseline gap-1 truncate">
                 <span className="text-sm font-semibold">
                   {t('sidebar.appName')}
                 </span>
                 <span className="shrink-0 text-xs text-muted-foreground">
-                  by Docyrus
+                  {t('sidebar.appDescription')}
                 </span>
               </span>
             </SidebarMenuButton>

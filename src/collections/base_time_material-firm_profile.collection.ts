@@ -1,7 +1,7 @@
 // Generated collection for base_time_material/firm_profile
 import { useMemo } from 'react'
-import { useDocyrusClient } from '@docyrus/signin'
-import type { QueryParamValue } from '@docyrus/api-client'
+import { useKivaClient } from '@kivacore/signin'
+import type { QueryParamValue } from '@kivacore/api-client'
 import type { ICollectionListParams } from './types'
 
 export interface BaseTimeMaterialFirmProfileEntity {
@@ -25,7 +25,7 @@ export interface BaseTimeMaterialFirmProfileEntity {
 }
 
 export function useBaseTimeMaterialFirmProfileCollection() {
-  const client = useDocyrusClient()
+  const client = useKivaClient()
 
   /*
    * Memoize the returned object so its identity is stable across renders.

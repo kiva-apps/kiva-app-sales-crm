@@ -1,6 +1,6 @@
-import type { RestApiClient } from '@docyrus/api-client'
+import type { RestApiClient } from '@kivacore/api-client'
 
-// Module-level API client instance, set by the React app once DocyrusAuthProvider is ready
+// Module-level API client instance, set by the React app once KivaAuthProvider is ready
 let apiClient: RestApiClient | null = null
 
 /*
@@ -86,7 +86,7 @@ export function setApiClient(client: RestApiClient) {
 export function getApiClient(): RestApiClient {
   if (!apiClient) {
     throw new Error(
-      'API client not initialized. Ensure DocyrusAuthProvider is mounted.'
+      'API client not initialized. Ensure KivaAuthProvider is mounted.'
     )
   }
 

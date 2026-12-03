@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from 'react'
 
-import { type RestApiClient } from '@docyrus/api-client'
+import { type RestApiClient } from '@kivacore/api-client'
 
 import type { SavedDataGridView } from '@/components/docyrus/data-grid/types'
 
@@ -10,9 +10,9 @@ import type {
   CreateDataViewBody,
   DataView,
   UpdateDataViewBody
-} from '@docyrus/app-utils'
+} from '@kivacore/app-utils'
 
-import { createDataViewClient } from '@docyrus/app-utils'
+import { createDataViewClient } from '@kivacore/app-utils'
 import { useQueryClient } from '@tanstack/react-query'
 
 /*

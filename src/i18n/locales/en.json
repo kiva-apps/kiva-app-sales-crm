@@ -65,7 +65,7 @@
   },
   "sidebar": {
     "appName": "Sales CRM",
-    "appDescription": "by Docyrus",
+    "appDescription": "by KIVA",
     "myProfile": "My Profile",
     "changePassword": "Change Password",
     "theme": "Theme",
@@ -77,7 +77,7 @@
   "auth": {
     "loading": "Loading...",
     "redirecting": "Redirecting...",
-    "signInWithDocyrus": "Sign in with Docyrus",
+    "signInWithKiva": "Sign in with KIVA",
     "appTitle": "Sales CRM",
     "appSubtitle": "Sign in to access your account",
     "signedOut": "You've been signed out",
@@ -1208,7 +1208,7 @@
     "missingRecord": "Save the record before adding notes.",
     "loadError": "Notes could not be loaded.",
     "deleteTitle": "Delete note?",
-    "deleteDescription": "This note will be removed from this record. It is archived in Docyrus instead of being permanently deleted.",
+    "deleteDescription": "This note will be removed from this record. It is archived in KIVA instead of being permanently deleted.",
     "columns": {
       "done": "Done",
       "title": "Title",
@@ -2525,7 +2525,7 @@
       "confirm": "Delete",
       "deleting": "Deleting...",
       "forAllTables": "For All Tables",
-      "relatedTable": "Related Docybase",
+      "relatedTable": "Related Table",
       "action": "Action",
       "keepRelated": "Remove Relation And Keep",
       "deleteRelated": "Delete Related Records"

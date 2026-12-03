@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from 'react'
 
-import { type DataForm } from '@docyrus/app-utils'
+import { type DataForm } from '@kivacore/app-utils'
 import {
   type ColumnSort,
   type SortDirection,

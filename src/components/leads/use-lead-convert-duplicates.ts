@@ -24,7 +24,7 @@ import {
   unwrapItems
 } from '@/components/leads/lead-convert-utils'
 
-type DocyrusClient = any
+type KivaClient = any
 
 export type LeadConvertPrecheckSummary = {
   company: LeadConvertPrecheckTargetSummary;
@@ -33,7 +33,7 @@ export type LeadConvertPrecheckSummary = {
 }
 
 export interface UseLeadConvertDuplicatesOptions {
-  client: DocyrusClient | null;
+  client: KivaClient | null;
   lead: any;
   t: (key: string, params?: Record<string, unknown>) => string;
   setIsWorking: (working: boolean) => void;

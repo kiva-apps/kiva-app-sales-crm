@@ -1,4 +1,4 @@
-import { useTheme } from '@docyrus/theme-provider'
+import { useTheme } from '@kivacore/theme-provider'
 
 import {
   Select,
