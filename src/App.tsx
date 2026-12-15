@@ -12,6 +12,7 @@ import { Toaster } from './components/ui/sonner'
 import { TooltipProvider } from './components/ui/tooltip'
 import { CommandPalette } from './components/shared/command-palette'
 import { useHostBridge } from './hooks/use-host-bridge'
+import { useWebMcpRouteTools } from './hooks/use-webmcp-route-tools'
 import { DealFormDialog } from './components/deals/deal-form-dialog'
 import { LeadFormDialog } from './components/leads/lead-form-dialog'
 import { TaskFormSheet } from './components/tasks/task-form-sheet'
@@ -45,6 +46,9 @@ function App() {
    * embedded app. No-op outside iframe mode.
    */
   useHostBridge()
+
+  // App-wide WebMCP route tools for browser agents. No-op without WebMCP.
+  useWebMcpRouteTools()
 
   // Command palette state
   const [commandOpen, setCommandOpen] = useState(false)

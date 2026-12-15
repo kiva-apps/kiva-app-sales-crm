@@ -105,5 +105,17 @@
   "quickAdd": {
     "tooltip": "Hitro dodaj",
     "label": "Hitro dodaj"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "Seznam poti",
+      "getCurrentRoute": "Trenutna pot",
+      "navigateToRoute": "Pojdi na pot"
+    },
+    "routes": {
+      "salesOrderDetail": "Podrobnosti prodajnega naročila",
+      "quoteDetail": "Podrobnosti ponudbe",
+      "quoteBuild": "Urejevalnik ponudbe"
+    }
   }
 }

@@ -105,5 +105,17 @@
   "quickAdd": {
     "tooltip": "Schnell hinzufügen",
     "label": "Schnell hinzufügen"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "Routen auflisten",
+      "getCurrentRoute": "Aktuelle Route abrufen",
+      "navigateToRoute": "Zu Route navigieren"
+    },
+    "routes": {
+      "salesOrderDetail": "Auftragsdetails",
+      "quoteDetail": "Angebotsdetails",
+      "quoteBuild": "Angebotseditor"
+    }
   }
 }

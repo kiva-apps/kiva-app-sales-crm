@@ -37,6 +37,17 @@ Notifications arrive as real-time toasts via the bridge — polling (`refetchInt
 
 All three bridges are wired in `src/hooks/use-host-bridge.ts` (`useHostBridge`). The hook is called **unconditionally** near the top of the `App` component (before any auth/loading early returns) so the listeners are always mounted. All hooks are no-ops when the app runs outside iframe mode.
 
+## WebMCP Route Tools
+
+The app registers the three app-wide WebMCP tools of every Kiva web app on `document.modelContext`: `list_routes`, `get_current_route` (both read-only) and `navigate_to_route`, for browser agents, Kiva Desktop and Kiva web shells.
+
+- The tools live in `src/lib/webmcp/route-tools.ts`, which has no React code and is unit-tested. `useWebMcpRouteTools` (`src/hooks/use-webmcp-route-tools.ts`) registers them. `App` calls the hook unconditionally, before the auth early returns, so the tools stay available on the sign-in screen too. The hook feature-detects `document.modelContext.registerTool`, reports the pending registration through `waitForToolsUntil`, unregisters by aborting its `AbortSignal` on unmount, and registers again when the UI language changes so the tool titles stay localized.
+- The router is the only route catalog. A route is addressable when it declares `staticData: { titleKey }` in `src/main.tsx`, where `titleKey` is the i18n key of its title. Routes without a title key, such as the OAuth callback, and catch-all routes are never listed or reachable. **Every new route needs a `titleKey`**, or agents cannot see or open it.
+- `navigate_to_route` accepts only a root-relative pathname that exactly matches an addressable route, checked with `router.getMatchedRoutes`. It rejects external and protocol-relative URLs, query strings, fragments, dot segments and unsubstituted `$params`. It navigates with `router.navigate({ href })`, so module guards and redirects still apply. Failures come back as `{ code, error }` results (`INVALID_ARGUMENTS`, `ROUTE_NOT_FOUND`, `NAVIGATION_FAILED`) rather than as thrown errors.
+- Tool titles and the three detail-route titles that had no existing key live under `webmcp.*` in every locale file.
+- `VITE_WEBMCP_SHELL_ORIGINS` (optional, comma-separated exact HTTPS origins) becomes `registerTool`'s `exposedTo`, so a cross-origin Kiva web shell can discover the tools. Leave it unset for direct browser agents and Kiva Desktop.
+- No page-scoped or data-changing tools are registered yet. A future tool that creates, changes, sends or deletes data must set `consequentialHint: true` and show the app's own Save/Cancel review before applying anything.
+
 ## Root Runtime Tooling
 
 The React root mounts KIVA auth, TanStack Query, KIVA Devtools, and the shared app shell without the Agentation overlay.

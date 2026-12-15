@@ -2586,5 +2586,17 @@
     "subjectRequired": "Konu zorunludur",
     "taxRange": "Vergi 0 ile 100 arasında olmalıdır",
     "unitPricePositive": "Birim fiyat pozitif olmalıdır"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "Rotaları listele",
+      "getCurrentRoute": "Geçerli rotayı getir",
+      "navigateToRoute": "Rotaya git"
+    },
+    "routes": {
+      "salesOrderDetail": "Satış Siparişi Detayı",
+      "quoteDetail": "Teklif Detayı",
+      "quoteBuild": "Teklif Oluşturucu"
+    }
   }
 }

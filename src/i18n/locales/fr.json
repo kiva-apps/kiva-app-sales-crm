@@ -105,5 +105,17 @@
   "quickAdd": {
     "tooltip": "Ajout rapide",
     "label": "Ajout rapide"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "Lister les routes",
+      "getCurrentRoute": "Obtenir la route actuelle",
+      "navigateToRoute": "Naviguer vers une route"
+    },
+    "routes": {
+      "salesOrderDetail": "Détails de la commande",
+      "quoteDetail": "Détails du devis",
+      "quoteBuild": "Éditeur de devis"
+    }
   }
 }

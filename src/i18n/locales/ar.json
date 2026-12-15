@@ -105,5 +105,17 @@
   "quickAdd": {
     "tooltip": "إضافة سريعة",
     "label": "إضافة سريعة"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "عرض المسارات",
+      "getCurrentRoute": "المسار الحالي",
+      "navigateToRoute": "الانتقال إلى مسار"
+    },
+    "routes": {
+      "salesOrderDetail": "تفاصيل أمر البيع",
+      "quoteDetail": "تفاصيل عرض السعر",
+      "quoteBuild": "منشئ عرض السعر"
+    }
   }
 }

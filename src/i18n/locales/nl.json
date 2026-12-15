@@ -105,5 +105,17 @@
   "quickAdd": {
     "tooltip": "Snel toevoegen",
     "label": "Snel toevoegen"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "Routes weergeven",
+      "getCurrentRoute": "Huidige route ophalen",
+      "navigateToRoute": "Naar route navigeren"
+    },
+    "routes": {
+      "salesOrderDetail": "Ordergegevens",
+      "quoteDetail": "Offertegegevens",
+      "quoteBuild": "Offerte-editor"
+    }
   }
 }

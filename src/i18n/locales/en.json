@@ -2586,5 +2586,17 @@
     "subjectRequired": "Subject is required",
     "taxRange": "Tax must be between 0 and 100",
     "unitPricePositive": "Unit price must be positive"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "List routes",
+      "getCurrentRoute": "Get current route",
+      "navigateToRoute": "Navigate to route"
+    },
+    "routes": {
+      "salesOrderDetail": "Sales Order Details",
+      "quoteDetail": "Quote Details",
+      "quoteBuild": "Quote Builder"
+    }
   }
 }

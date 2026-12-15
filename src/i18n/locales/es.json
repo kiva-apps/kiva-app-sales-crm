@@ -105,5 +105,17 @@
   "quickAdd": {
     "tooltip": "Añadir rápido",
     "label": "Añadir rápido"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "Listar rutas",
+      "getCurrentRoute": "Obtener la ruta actual",
+      "navigateToRoute": "Ir a una ruta"
+    },
+    "routes": {
+      "salesOrderDetail": "Detalles del pedido",
+      "quoteDetail": "Detalles de la cotización",
+      "quoteBuild": "Editor de cotizaciones"
+    }
   }
 }

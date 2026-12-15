@@ -54,18 +54,21 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
+  staticData: { titleKey: 'nav.dashboard' },
   component: Dashboard
 })
 
 const dealsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/deals',
+  staticData: { titleKey: 'deals.title' },
   component: Deals
 })
 
 const dealDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/deals/$dealId',
+  staticData: { titleKey: 'deals.dealDetails' },
   component: DealDetail,
   validateSearch: (search: Record<string, unknown>) => ({
     tab: (search.tab as string) || 'overview'
@@ -75,12 +78,14 @@ const dealDetailRoute = createRoute({
 const leadsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/leads',
+  staticData: { titleKey: 'leads.title' },
   component: Leads
 })
 
 const leadDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/leads/$leadId',
+  staticData: { titleKey: 'leads.leadDetails' },
   component: LeadDetail,
   validateSearch: (search: Record<string, unknown>) => ({
     tab: (search.tab as string) || 'overview'
@@ -90,12 +95,14 @@ const leadDetailRoute = createRoute({
 const companiesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/companies',
+  staticData: { titleKey: 'companies.title' },
   component: Companies
 })
 
 const companyDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/companies/$companyId',
+  staticData: { titleKey: 'companies.companyOverview' },
   component: CompanyDetail,
   validateSearch: (search: Record<string, unknown>) => ({
     tab: (search.tab as string) || 'overview'
@@ -105,12 +112,14 @@ const companyDetailRoute = createRoute({
 const contactsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/contacts',
+  staticData: { titleKey: 'contacts.title' },
   component: Contacts
 })
 
 const contactDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/contacts/$contactId',
+  staticData: { titleKey: 'contacts.contactDetails' },
   component: ContactDetail,
   validateSearch: (search: Record<string, unknown>) => ({
     tab: (search.tab as string) || 'overview'
@@ -120,36 +129,42 @@ const contactDetailRoute = createRoute({
 const tasksRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/tasks',
+  staticData: { titleKey: 'tasks.title' },
   component: Tasks
 })
 
 const calendarRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/calendar',
+  staticData: { titleKey: 'calendar.title' },
   component: CalendarPage
 })
 
 const productsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/products',
+  staticData: { titleKey: 'products.title' },
   component: Products
 })
 
 const salesOrdersRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/sales-orders',
+  staticData: { titleKey: 'quotes.title' },
   component: SalesOrders
 })
 
 const salesOrderDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/sales-orders/$orderId',
+  staticData: { titleKey: 'webmcp.routes.salesOrderDetail' },
   component: SalesOrderDetail
 })
 
 const quoteNewRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/quotes/new',
+  staticData: { titleKey: 'quotes.newQuote' },
   component: QuoteCreatePage,
   validateSearch: (
     search: Record<string, unknown>
@@ -167,30 +182,35 @@ const quoteNewRoute = createRoute({
 const quoteEditRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/quotes/$quoteId',
+  staticData: { titleKey: 'webmcp.routes.quoteDetail' },
   component: QuoteDetail
 })
 
 const quoteBuildRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/quotes/$quoteId/build',
+  staticData: { titleKey: 'webmcp.routes.quoteBuild' },
   component: QuoteBuild
 })
 
 const activitiesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/activities',
+  staticData: { titleKey: 'activities.title' },
   component: Activities
 })
 
 const appConfigRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/app-config',
+  staticData: { titleKey: 'appConfig.navTitle' },
   component: AppConfigPage
 })
 
 const callsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/calls',
+  staticData: { titleKey: 'webphone.calls.navTitle' },
   component: () => (
     <ModuleGuard module="webphone">
       <CallsPage />
@@ -201,6 +221,7 @@ const callsRoute = createRoute({
 const fieldSalesPlansRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/field-sales/plans',
+  staticData: { titleKey: 'fieldSales.plans.title' },
   component: () => (
     <ModuleGuard module="fieldSales">
       <FieldSalesPlansPage />
@@ -211,6 +232,7 @@ const fieldSalesPlansRoute = createRoute({
 const fieldSalesApprovalsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/field-sales/approvals',
+  staticData: { titleKey: 'fieldSales.approvals.title' },
   component: () => (
     <ModuleGuard module="fieldSales">
       <FieldSalesApprovalsPage />
@@ -221,6 +243,7 @@ const fieldSalesApprovalsRoute = createRoute({
 const fieldSalesCalendarRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/field-sales/calendar',
+  staticData: { titleKey: 'fieldSales.calendar.title' },
   component: () => (
     <ModuleGuard module="fieldSales">
       <FieldSalesCalendarPage />
@@ -283,6 +306,11 @@ const router = createRouter({
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;
+  }
+
+  interface StaticDataRouteOption {
+    /** i18n key of the route title; marks the route as addressable for WebMCP. */
+    titleKey?: string;
   }
 }
 

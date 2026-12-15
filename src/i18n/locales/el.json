@@ -105,5 +105,17 @@
   "quickAdd": {
     "tooltip": "Γρήγορη προσθήκη",
     "label": "Γρήγορη προσθήκη"
+  },
+  "webmcp": {
+    "tools": {
+      "listRoutes": "Λίστα διαδρομών",
+      "getCurrentRoute": "Τρέχουσα διαδρομή",
+      "navigateToRoute": "Μετάβαση σε διαδρομή"
+    },
+    "routes": {
+      "salesOrderDetail": "Λεπτομέρειες παραγγελίας",
+      "quoteDetail": "Λεπτομέρειες προσφοράς",
+      "quoteBuild": "Επεξεργασία προσφοράς"
+    }
   }
 }
