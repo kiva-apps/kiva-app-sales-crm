@@ -364,11 +364,11 @@ The project includes specialized **Kiva UI components** designed specifically fo
 - All available entities are generated into `src/collections` folder
 - There is no feature to add new data endpoints for now
 
-%% docyrus-knowledge:begin %%
+%% kiva-knowledge:begin %%
 # Knowledge Graph Workflow
 
-- If `docyrus/knowledge/` exists, run `docyrus knowledge search` before coding so you start from documented intent instead of rediscovering it from source files.
-- Use `docyrus knowledge expand` when prompts contain `[[refs]]` so section names resolve to real file locations and summaries.
-- Keep `docyrus/knowledge/` in sync whenever you change functionality, architecture, tests, or behavior.
-- Before finishing, run `docyrus knowledge check` and fix any broken links, stale references, or missing `@docyrus` backlinks.
-%% docyrus-knowledge:end %%
+- If `kiva/knowledge/` exists, run `kiva knowledge search` before coding so you start from documented intent instead of rediscovering it from source files.
+- Use `kiva knowledge expand` when prompts contain `[[refs]]` so section names resolve to real file locations and summaries.
+- Keep `kiva/knowledge/` in sync whenever you change functionality, architecture, tests, or behavior.
+- Before finishing, run `kiva knowledge check` and fix any broken links, stale references, or missing `@kiva` backlinks.
+%% kiva-knowledge:end %%

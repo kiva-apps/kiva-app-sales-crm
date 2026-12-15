@@ -23,3 +23,6 @@ count.txt
 .playwright-mcp/
 docyrus/agent/sessions/
 docyrus/agent/session-config/
+.kiva/
+kiva/agent/sessions/
+kiva/agent/session-config/

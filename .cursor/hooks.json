@@ -3,7 +3,7 @@
   "hooks": {
     "stop": [
       {
-        "command": "docyrus knowledge hook cursor stop"
+        "command": "kiva knowledge hook cursor stop"
       }
     ]
   }
